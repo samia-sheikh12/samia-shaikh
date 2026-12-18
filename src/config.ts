@@ -232,16 +232,16 @@ export const recognition = {
     {
       when: "Greenwich University · GUJA",
       title: "Seminar on the Importance of News Media in Pakistan",
-      text: "Samia was a guest speaker at the Greenwich University Journalists Association seminar. Faculty presented her with a token of appreciation.",
+      text: "As Academic Coordinator at Greenwich Global Institute (GGI) and a faculty member at Greenwich University, addressed seminar participants and presented a token of appreciation to the guest speaker at the Greenwich University Journalists Association (GUJA) seminar.",
       gallery: [
         {
           src: "/photos/guja-seminar-appreciation.jpg",
-          alt: "Samia Shaikh receiving a token of appreciation as guest speaker at the Greenwich University Journalists Association seminar",
-          label: "Token of appreciation",
+          alt: "Samia Shaikh, Academic Coordinator at Greenwich Global Institute (GGI) and faculty at Greenwich University, presenting a token of appreciation to the guest speaker at the Greenwich University Journalists Association seminar",
+          label: "Presenting the token",
         },
         {
           src: "/photos/guja-seminar-speaking.jpg",
-          alt: "Samia Shaikh speaking at the Greenwich University Journalists Association seminar, with Dean and faculty addressing participants",
+          alt: "Samia Shaikh addressing seminar participants as faculty, with Dean and faculty of Greenwich University at the Greenwich University Journalists Association seminar",
           label: "Seminar speakers",
         },
       ],
