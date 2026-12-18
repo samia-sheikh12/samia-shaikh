@@ -124,3 +124,13 @@ const field =
     </aside>
   </div>
 </section>
+
+<script>
+  document.addEventListener("astro:page-load", () => {
+    const params = new URLSearchParams(window.location.search);
+    if (params.get("topic") !== "book") return;
+    const select = document.querySelector("#topic");
+    if (!(select instanceof HTMLSelectElement)) return;
+    select.value = "Buy this book";
+  });
+</script>

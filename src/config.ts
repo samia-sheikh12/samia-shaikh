@@ -15,7 +15,7 @@ export const site = {
   title: "Samia Shaikh · Educator, PhD Scholar & Research Mentor",
   tagline: "Educator · PhD Scholar in Education · Research Mentor",
   description:
-    "Samia Shaikh is an educator and PhD scholar working worldwide. She teaches, mentors researchers, and is the author of the forthcoming book I Never Said Your Name.",
+    "Samia Shaikh is an educator and PhD scholar working worldwide. She teaches, mentors researchers, and is the author of Silence Has Memory.",
   locale: "en",
   ogImage: "/og.png",
   /** Replace each href with Samia's own profile URL. */
@@ -44,9 +44,9 @@ export const photos = {
     label: "Photo placeholder",
   },
   bookCover: {
-    src: "",
-    alt: "Cover of the book I Never Said Your Name by Samia Shaikh",
-    label: "Cover placeholder",
+    src: "/photos/silence-has-memory-cover.jpg",
+    alt: "Cover of Silence Has Memory: Notes on What Stays Unsaid, by PhD Scholar Samia Shaikh",
+    label: "Cover of Silence Has Memory",
   },
 } as const;
 
@@ -54,7 +54,7 @@ export const about = {
   heading: "About",
   paragraphs: [
     "Samia Shaikh is an educator working worldwide. Since 2016 she has taught from primary to university level, online with students, researchers, institutions, and audiences around the world. She speaks English and Urdu.",
-    "She is a Program Manager in the Computer Science Department at Denning Institute (DITE). She is also a PhD scholar in Education, a research mentor, and the author of a forthcoming book.",
+    "She is a Program Manager in the Computer Science Department at Denning Institute (DITE). She is also a PhD scholar in Education, a research mentor, and the author of Silence Has Memory.",
   ],
   role: {
     label: "Currently",
@@ -202,15 +202,18 @@ export const teaching = {
 
 export const book = {
   heading: "Book",
-  title: "I Never Said Your Name",
-  author: "Samia Shaikh",
-  status: "Coming soon",
+  title: "Silence Has Memory",
+  subtitle: "Notes on What Stays Unsaid",
+  author: "PhD Scholar Samia Shaikh",
+  urduTitle: "خاموشی یاد رکھتی ہے",
+  lead: "Some loves are never spoken. They live in glances, missed calls, and messages typed but never sent.",
   summary:
-    "A forthcoming book by Samia Shaikh. A finished cover, a publication date, and a way to read it will be added here. Ask to be told when there is news.",
-  cta: "Notify me",
-  mailSubject: "Notify me about I Never Said Your Name",
-  mailBody:
-    "Please let me know when I Never Said Your Name is available.\n\nName:\nEmail:\n",
+    "Silence Has Memory is a 10-chapter collection of short, reflective literary prose about secret admiration and unspoken love—written for everyone who loved quietly from afar, hid their ache behind a calm smile, and wondered if a love never spoken aloud still counted. Available in English and Urdu.",
+  buyNote: "You can buy this book",
+  buyDetail:
+    "Available in English and Urdu. Order a printed copy, or request the digital edition, through the contact form.",
+  cta: "Buy this book",
+  orderHref: "/?topic=book#contact",
 } as const;
 
 export const recognition = {
@@ -266,12 +269,12 @@ export const recognition = {
 export const contact = {
   heading: "Contact",
   intro:
-    "For teaching, Research Desk, or a note about the book, write to Samia. She works online with students, researchers, institutions, and audiences worldwide. The form opens an email in your mail app. Nothing you type is stored on this website.",
+    "For teaching, Research Desk, or to order Silence Has Memory, write to Samia. She works online with students, researchers, institutions, and audiences worldwide. The form opens an email in your mail app. Nothing you type is stored on this website.",
   topics: [
     "General message",
     "Research Desk enquiry",
     "Teaching and tutoring",
-    "Book notification",
+    "Buy this book",
   ],
   submit: "Open email to send",
 } as const;
@@ -290,7 +293,7 @@ export const hero = {
     "PhD Scholar, Education",
     "Educator since 2016",
     "Research mentor",
-    "Author, forthcoming book",
+    "Author, Silence Has Memory",
   ],
 } as const;
 

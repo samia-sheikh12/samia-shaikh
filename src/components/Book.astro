@@ -1,71 +1,105 @@
 ---
-import { book, mailto, photos } from "../config";
-
-const notify = mailto(book.mailSubject, book.mailBody);
+import { book, photos } from "../config";
 ---
 
 <section class="bg-stone py-16 lg:py-24" id="book" aria-labelledby="book-title">
-  <div class="mx-auto grid w-[min(1120px,calc(100%-2.5rem))] items-center gap-10 lg:grid-cols-[1.2fr_0.8fr]">
+  <div class="mx-auto grid w-[min(1120px,calc(100%-2.5rem))] items-center gap-10 lg:grid-cols-[1.15fr_0.85fr]">
     <div class="reveal">
       <p class="font-serif text-xl font-medium text-maroon italic">06</p>
-      <p class="mt-4 inline-block rounded-full bg-maroon/10 px-2.5 py-1 text-xs font-semibold tracking-wider text-maroon uppercase">
-        {book.status}
-      </p>
       <h2 id="book-title" class="mt-3 text-[clamp(2.05rem,4vw,3.15rem)]">
         {book.title}
       </h2>
-      <p class="mt-2 font-serif text-xl font-[560] text-maroon not-italic">
+      <p class="mt-2 font-serif text-xl text-maroon italic">{book.subtitle}</p>
+      <p class="mt-2 font-serif text-xl font-[560] text-ink not-italic">
         by {book.author}
       </p>
-      <p class="mt-3 max-w-xl text-muted">{book.summary}</p>
-      <a
-        class="mt-6 inline-flex items-center justify-center rounded-full bg-maroon px-5 py-2.5 text-[0.95rem] font-medium text-cream no-underline transition-transform duration-200 hover:-translate-y-0.5 motion-reduce:transition-none"
-        href={notify}
-        aria-label={`Notify me when ${book.title} is published`}
-      >
-        {book.cta}
-      </a>
+      <p class="mt-4 max-w-xl text-[1.05rem] text-ink">{book.lead}</p>
+      <p class="mt-3 max-w-xl text-muted">
+        <em class="font-serif text-ink not-italic">{book.title}</em> is a
+        10-chapter collection of short, reflective literary prose about secret
+        admiration and unspoken love—written for everyone who loved quietly from
+        afar, hid their ache behind a calm smile, and wondered if a love never
+        spoken aloud still counted. Available in English and Urdu (
+        <bdi lang="ur">{book.urduTitle}</bdi>).
+      </p>
+      <aside class="mt-6 max-w-xl rounded-2xl border border-maroon/20 bg-paper px-5 py-5">
+        <p class="m-0 font-serif text-xl font-[560] text-maroon not-italic">
+          {book.buyNote}
+        </p>
+        <p class="m-0 mt-2 text-muted">{book.buyDetail}</p>
+        <a
+          class="mt-4 inline-flex items-center justify-center rounded-full bg-maroon px-5 py-2.5 text-[0.95rem] font-medium text-cream no-underline transition-transform duration-200 hover:-translate-y-0.5 motion-reduce:transition-none"
+          href={book.orderHref}
+        >
+          {book.cta}
+        </a>
+      </aside>
     </div>
     <div class="reveal-2 flex justify-center">
-      <div class="relative aspect-[2/3] w-[min(100%,270px)] overflow-hidden rounded-r-xl rounded-l-sm bg-maroon-deep shadow-[0_22px_40px_rgba(74,20,32,0.16)]">
-        <span
-          class="absolute inset-y-0 left-0 z-10 w-4 bg-linear-to-r from-[#3a101a] via-maroon to-maroon-deep"
-          aria-hidden="true"
-        ></span>
-        {photos.bookCover.src ? (
-          <img
-            src={photos.bookCover.src}
-            alt={photos.bookCover.alt}
-            width="800"
-            height="1200"
-            loading="lazy"
-            decoding="async"
-            class="h-full w-full object-cover"
-          />
-        ) : (
-          <div class="flex h-full flex-col justify-center bg-maroon-deep px-6 pt-8 pr-5 pb-16 pl-8 text-cream">
-            <p class="sr-only">
-              {photos.bookCover.label}. {book.status}.
-            </p>
-            <div aria-hidden="true">
-              <span class="text-xs font-semibold text-gold">A book</span>
-              <span class="mt-3 block h-px w-9 bg-gold"></span>
-              <span class="mt-4 block font-serif text-[2.05rem] leading-none font-medium italic">
-                {book.title}
-              </span>
-              <span class="mt-3 block font-serif font-[560] text-foam not-italic">
-                {book.author}
-              </span>
-            </div>
-            <span
-              class="mt-8 text-xs tracking-wide text-foam/80"
-              aria-hidden="true"
-            >
-              {photos.bookCover.label}
-            </span>
-          </div>
-        )}
-      </div>
+      <button
+        id="book-cover-open"
+        class="group relative block w-[min(100%,300px)] cursor-zoom-in border-0 bg-transparent p-0 text-left"
+        type="button"
+        data-lightbox-open
+        aria-haspopup="dialog"
+        aria-controls="book-dialog"
+      >
+        <img
+          src={photos.bookCover.src}
+          alt={photos.bookCover.alt}
+          width="1800"
+          height="2700"
+          loading="lazy"
+          decoding="async"
+          class="aspect-[2/3] w-full rounded-[2px] object-contain shadow-[0_24px_48px_rgba(74,20,32,0.28)] transition-transform duration-300 group-hover:-translate-y-1 motion-reduce:transition-none motion-reduce:group-hover:translate-y-0"
+        />
+      </button>
     </div>
   </div>
+  <dialog
+    id="book-dialog"
+    class="photo-dialog m-auto"
+    aria-labelledby="book-dialog-title"
+  >
+    <div class="relative">
+      <form method="dialog" class="absolute top-3 right-3 z-10">
+        <button
+          class="rounded-full bg-maroon px-3 py-1.5 text-sm font-medium text-cream"
+          type="submit"
+        >
+          Close
+        </button>
+      </form>
+      <img
+        src={photos.bookCover.src}
+        alt={photos.bookCover.alt}
+        width="1800"
+        height="2700"
+        loading="lazy"
+        decoding="async"
+        class="mx-auto h-auto max-h-[calc(100vh-4rem)] w-auto max-w-full rounded-lg object-contain"
+      />
+      <p id="book-dialog-title" class="sr-only">
+        {photos.bookCover.alt}
+      </p>
+    </div>
+  </dialog>
 </section>
+
+<script>
+  document.addEventListener("astro:page-load", () => {
+    document.querySelectorAll("[data-lightbox-open]").forEach((open) => {
+      if (!(open instanceof HTMLButtonElement) || open.dataset.ready === "true")
+        return;
+      const dialog = document.getElementById(
+        open.getAttribute("aria-controls") ?? "",
+      );
+      if (!(dialog instanceof HTMLDialogElement)) return;
+      open.dataset.ready = "true";
+      open.addEventListener("click", () => dialog.showModal());
+      dialog.addEventListener("click", (event) => {
+        if (event.target === dialog) dialog.close();
+      });
+    });
+  });
+</script>
