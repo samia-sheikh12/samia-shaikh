@@ -228,7 +228,11 @@ export const recognition = {
     {
       when: "November 2026",
       title: "Shield from ISPR Sindh",
-      text: "Honoured with a shield by ISPR Sindh following a discussion on the education system and human rights.",
+      text: "Honoured with a shield by Brigadier Muhammad Yaqoob Awan, Sector Commander, ISPR Sindh, following a discussion on the education system and human rights.",
+      image: {
+        src: "/photos/ispr-sindh-shield.jpg",
+        alt: "Samia Shaikh receiving a shield from Brigadier Muhammad Yaqoob Awan, Sector Commander, ISPR Sindh",
+      },
     },
     {
       when: "Since October 2026",

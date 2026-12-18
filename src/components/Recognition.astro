@@ -32,6 +32,7 @@ const rest = recognition.items.filter(
           id="honour-open"
           class="group relative block w-full cursor-zoom-in border-0 bg-maroon-deep p-0 text-left"
           type="button"
+          data-lightbox-open
           aria-haspopup="dialog"
           aria-controls="honour-dialog"
         >
@@ -57,17 +58,41 @@ const rest = recognition.items.filter(
         </div>
       </article>
     )}
-    <div class="grid gap-4 md:grid-cols-2">
+    <div class="grid items-start gap-4 md:grid-cols-2">
       {rest.map((item, index) => (
         <article
           class:list={[
             index === 0 ? "reveal" : "reveal-2",
-            "rounded-2xl border border-ink/10 bg-paper px-5 py-6 transition-transform duration-300 hover:-translate-y-1 motion-reduce:transition-none motion-reduce:hover:translate-y-0",
+            "image" in item
+              ? "overflow-hidden rounded-2xl border border-ink/10 bg-paper"
+              : "rounded-2xl border border-ink/10 bg-paper px-5 py-6 transition-transform duration-300 hover:-translate-y-1 motion-reduce:transition-none motion-reduce:hover:translate-y-0",
           ]}
         >
-          <p class="m-0 text-xs font-semibold text-gold-deep">{item.when}</p>
-          <h3 class="mt-2 text-[1.35rem]">{item.title}</h3>
-          <p class="m-0 mt-2 text-muted">{item.text}</p>
+          {"image" in item && (
+            <button
+              id="ispr-open"
+              class="group relative block w-full cursor-zoom-in border-0 bg-maroon-deep p-0 text-left"
+              type="button"
+              data-lightbox-open
+              aria-haspopup="dialog"
+              aria-controls="ispr-dialog"
+            >
+              <img
+                src={item.image.src}
+                alt={item.image.alt}
+                width="1152"
+                height="864"
+                loading="lazy"
+                decoding="async"
+                class="h-auto w-full object-cover object-top transition-transform duration-300 group-hover:scale-[1.03] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
+              />
+            </button>
+          )}
+          <div class:list={["image" in item && "px-5 py-6"]}>
+            <p class="m-0 text-xs font-semibold text-gold-deep">{item.when}</p>
+            <h3 class="mt-2 text-[1.35rem]">{item.title}</h3>
+            <p class="m-0 mt-2 text-muted">{item.text}</p>
+          </div>
         </article>
       ))}
     </div>
@@ -101,22 +126,55 @@ const rest = recognition.items.filter(
       </p>
     </div>
   </dialog>
+  {rest.map(
+    (item) =>
+      "image" in item && (
+        <dialog
+          id="ispr-dialog"
+          class="m-auto"
+          aria-labelledby="ispr-dialog-title"
+        >
+          <div class="relative">
+            <form method="dialog" class="absolute top-3 right-3 z-10">
+              <button
+                class="rounded-full bg-maroon px-3 py-1.5 text-sm font-medium text-cream"
+                type="submit"
+              >
+                Close
+              </button>
+            </form>
+            <img
+              src={item.image.src}
+              alt={item.image.alt}
+              width="1152"
+              height="864"
+              loading="lazy"
+              decoding="async"
+              class="h-auto w-full rounded-lg object-cover object-top"
+            />
+            <p id="ispr-dialog-title" class="sr-only">
+              {item.image.alt}
+            </p>
+          </div>
+        </dialog>
+      ),
+  )}
 </section>
 
 <script>
   document.addEventListener("astro:page-load", () => {
-    const dialog = document.querySelector("#honour-dialog");
-    const open = document.querySelector("#honour-open");
-    if (
-      !(dialog instanceof HTMLDialogElement) ||
-      !(open instanceof HTMLButtonElement)
-    )
-      return;
-    if (open.dataset.ready === "true") return;
-    open.dataset.ready = "true";
-    open.addEventListener("click", () => dialog.showModal());
-    dialog.addEventListener("click", (event) => {
-      if (event.target === dialog) dialog.close();
+    document.querySelectorAll("[data-lightbox-open]").forEach((open) => {
+      if (!(open instanceof HTMLButtonElement) || open.dataset.ready === "true")
+        return;
+      const dialog = document.getElementById(
+        open.getAttribute("aria-controls") ?? "",
+      );
+      if (!(dialog instanceof HTMLDialogElement)) return;
+      open.dataset.ready = "true";
+      open.addEventListener("click", () => dialog.showModal());
+      dialog.addEventListener("click", (event) => {
+        if (event.target === dialog) dialog.close();
+      });
     });
   });
 </script>

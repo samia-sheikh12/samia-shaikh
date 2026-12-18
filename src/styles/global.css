@@ -322,7 +322,8 @@
   }
 }
 
-#honour-dialog {
+#honour-dialog,
+#ispr-dialog {
   width: min(42rem, calc(100vw - 2rem));
   max-height: calc(100vh - 2rem);
   padding: 0;
@@ -330,7 +331,8 @@
   background: transparent;
 }
 
-#honour-dialog::backdrop {
+#honour-dialog::backdrop,
+#ispr-dialog::backdrop {
   background: rgba(22, 6, 10, 0.84);
 }
 
