@@ -14,7 +14,9 @@ const notify = mailto(book.mailSubject, book.mailBody);
       <h2 id="book-title" class="mt-3 text-[clamp(2.05rem,4vw,3.15rem)]">
         {book.title}
       </h2>
-      <p class="mt-2 font-serif text-xl text-maroon italic">by {book.author}</p>
+      <p class="mt-2 font-serif text-xl font-[560] text-maroon not-italic">
+        by {book.author}
+      </p>
       <p class="mt-3 max-w-xl text-muted">{book.summary}</p>
       <a
         class="mt-6 inline-flex items-center justify-center rounded-full bg-maroon px-5 py-2.5 text-[0.95rem] font-medium text-cream no-underline transition-transform duration-200 hover:-translate-y-0.5 motion-reduce:transition-none"
@@ -51,7 +53,9 @@ const notify = mailto(book.mailSubject, book.mailBody);
               <span class="mt-4 block font-serif text-[2.05rem] leading-none font-medium italic">
                 {book.title}
               </span>
-              <span class="mt-3 block text-foam">{book.author}</span>
+              <span class="mt-3 block font-serif font-[560] text-foam not-italic">
+                {book.author}
+              </span>
             </div>
             <span
               class="mt-8 text-xs tracking-wide text-foam/80"
