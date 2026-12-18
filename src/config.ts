@@ -230,6 +230,23 @@ export const recognition = {
       },
     },
     {
+      when: "Greenwich University · GUJA",
+      title: "Seminar on the Importance of News Media in Pakistan",
+      text: "Samia was a guest speaker at the Greenwich University Journalists Association seminar. Faculty presented her with a token of appreciation.",
+      gallery: [
+        {
+          src: "/photos/guja-seminar-appreciation.jpg",
+          alt: "Samia Shaikh receiving a token of appreciation as guest speaker at the Greenwich University Journalists Association seminar",
+          label: "Token of appreciation",
+        },
+        {
+          src: "/photos/guja-seminar-speaking.jpg",
+          alt: "Samia Shaikh speaking at the Greenwich University Journalists Association seminar, with Dean and faculty addressing participants",
+          label: "Seminar speakers",
+        },
+      ],
+    },
+    {
       when: "November 2026",
       title: "Shield from ISPR Sindh",
       text: "Honoured with a shield by Brigadier Muhammad Yaqoob Awan, Sector Commander, ISPR Sindh, following a discussion on the education system and human rights.",

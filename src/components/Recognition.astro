@@ -8,8 +8,9 @@ const posterAlt =
 const featured = recognition.items.find(
   (item) => "featured" in item && item.featured,
 );
+const seminars = recognition.items.filter((item) => "gallery" in item);
 const rest = recognition.items.filter(
-  (item) => !("featured" in item && item.featured),
+  (item) => !("featured" in item && item.featured) && !("gallery" in item),
 );
 ---
 
@@ -90,6 +91,44 @@ const rest = recognition.items.filter(
         </div>
       </article>
     )}
+    {seminars.map((item) => (
+      <article class="reveal mb-4 overflow-hidden rounded-2xl border border-maroon/15 bg-paper shadow-[0_18px_40px_rgba(74,20,32,0.08)]">
+        <div class="grid gap-px bg-maroon/10 md:grid-cols-2">
+          {item.gallery.map((photo, photoIndex) => (
+            <figure class="m-0 bg-maroon-deep">
+              <button
+                id={`guja-open-${photoIndex}`}
+                class="group relative block w-full cursor-zoom-in border-0 bg-maroon-deep p-0 text-left"
+                type="button"
+                data-lightbox-open
+                aria-haspopup="dialog"
+                aria-controls={`guja-dialog-${photoIndex}`}
+              >
+                <img
+                  src={photo.src}
+                  alt={photo.alt}
+                  width="1080"
+                  height="744"
+                  loading="lazy"
+                  decoding="async"
+                  class="h-auto w-full object-contain transition-transform duration-300 group-hover:scale-[1.02] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
+                />
+              </button>
+              <figcaption class="bg-paper px-3 py-2 text-xs font-semibold tracking-[0.08em] text-gold-deep uppercase">
+                {photo.label}
+              </figcaption>
+            </figure>
+          ))}
+        </div>
+        <div class="px-6 py-6 lg:px-8">
+          <p class="m-0 text-xs font-semibold tracking-[0.14em] text-gold-deep uppercase">
+            {item.when}
+          </p>
+          <h3 class="mt-3 text-[clamp(1.55rem,2.6vw,2.15rem)]">{item.title}</h3>
+          <p class="m-0 mt-3 max-w-2xl text-muted">{item.text}</p>
+        </div>
+      </article>
+    ))}
     <div class="grid items-start gap-4 md:grid-cols-2">
       {rest.map((item, index) => (
         <article
@@ -187,6 +226,38 @@ const rest = recognition.items.filter(
         </p>
       </div>
     </dialog>
+  )}
+  {seminars.map((item) =>
+    item.gallery.map((photo, photoIndex) => (
+      <dialog
+        id={`guja-dialog-${photoIndex}`}
+        class="photo-dialog m-auto"
+        aria-labelledby={`guja-dialog-title-${photoIndex}`}
+      >
+        <div class="relative">
+          <form method="dialog" class="absolute top-3 right-3 z-10">
+            <button
+              class="rounded-full bg-maroon px-3 py-1.5 text-sm font-medium text-cream"
+              type="submit"
+            >
+              Close
+            </button>
+          </form>
+          <img
+            src={photo.src}
+            alt={photo.alt}
+            width="1080"
+            height="744"
+            loading="lazy"
+            decoding="async"
+            class="h-auto w-full rounded-lg object-contain"
+          />
+          <p id={`guja-dialog-title-${photoIndex}`} class="sr-only">
+            {photo.alt}
+          </p>
+        </div>
+      </dialog>
+    )),
   )}
   {rest.map(
     (item) =>

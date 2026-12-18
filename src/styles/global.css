@@ -318,7 +318,8 @@
 
 #honour-dialog,
 #ispr-dialog,
-#trophy-dialog {
+#trophy-dialog,
+.photo-dialog {
   width: min(42rem, calc(100vw - 2rem));
   max-height: calc(100vh - 2rem);
   padding: 0;
@@ -328,7 +329,8 @@
 
 #honour-dialog::backdrop,
 #ispr-dialog::backdrop,
-#trophy-dialog::backdrop {
+#trophy-dialog::backdrop,
+.photo-dialog::backdrop {
   background: rgba(22, 6, 10, 0.84);
 }
 
