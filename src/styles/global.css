@@ -138,27 +138,18 @@
   border-bottom: 1px solid rgba(44, 36, 31, 0.12);
 }
 
-@supports (animation-timeline: scroll()) {
-  @media (prefers-reduced-motion: no-preference) {
-    .home-header {
-      color: var(--nav-fg);
-      background: var(--nav-bg);
-      border-bottom-color: transparent;
-      animation-name: nav-solidify;
-      animation-duration: auto;
-      animation-timing-function: linear;
-      animation-fill-mode: both;
-      animation-timeline: scroll(root);
-      animation-range: 40px 180px;
-    }
-  }
+.home-header {
+  color: #f8f1e7;
+  background: color-mix(in srgb, #4a1420 85%, transparent);
+  border-bottom: 1px solid color-mix(in srgb, #c9a96e 20%, transparent);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
 }
 
 .home-header:has(#nav-toggle:checked) {
-  color: var(--color-ink);
-  background: var(--color-paper);
-  border-bottom-color: rgba(44, 36, 31, 0.12);
-  animation: none;
+  color: #f8f1e7;
+  background: #4a1420;
+  border-bottom-color: color-mix(in srgb, #c9a96e 20%, transparent);
 }
 
 .menu-open {
@@ -307,17 +298,6 @@
     }
     .reveal-4 {
       animation-range: entry 15% cover 36%;
-    }
-  }
-
-  @supports (animation-timeline: scroll()) {
-    .hero-photo {
-      animation-name: hero-drift;
-      animation-duration: auto;
-      animation-timing-function: linear;
-      animation-fill-mode: both;
-      animation-timeline: scroll(root);
-      animation-range: 0 110vh;
     }
   }
 }

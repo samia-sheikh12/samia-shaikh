@@ -258,7 +258,7 @@ export const contact = {
 export const hero = {
   eyebrow: "Working worldwide",
   intro:
-    "Samia teaches, mentors, and studies education with students, researchers, institutions, and audiences worldwide. Her work stays close to students — from primary classrooms to postgraduate research — and to the question of how people learn when school has already been difficult.",
+    "She teaches, mentors, and studies education with students, researchers, institutions, and audiences worldwide.",
   primary: "Work with me",
   secondary: "Research Desk",
   since: "Teaching since 2016",

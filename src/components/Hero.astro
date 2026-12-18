@@ -13,192 +13,159 @@ const tool =
 ---
 
 <section
-  class="hero relative -mt-header flex min-h-[calc(100svh-4.75rem)] flex-col overflow-hidden text-cream sm:min-h-[calc(100svh-2.25rem)]"
+  class="hero flex h-[calc(100svh-8.75rem)] flex-col overflow-hidden bg-[#4A1420] text-cream sm:h-[calc(100svh-7.35rem)]"
   aria-labelledby="hero-title"
 >
-  <img
-    src="/photos/mphil-graduation.jpg"
-    alt="Samia Shaikh at her M.Phil. convocation on stage at Greenwich University"
-    width="2048"
-    height="1365"
-    fetchpriority="high"
-    decoding="async"
-    class="hero-photo pointer-events-none absolute inset-0 h-full w-full object-cover object-[62%_28%]"
-  />
-  <div
-    class="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,rgba(22,6,10,0.68)_0%,rgba(22,6,10,0.24)_20%,rgba(22,6,10,0.1)_36%,rgba(22,6,10,0.62)_62%,rgba(42,10,18,0.94)_100%)]"
-    aria-hidden="true"
-  ></div>
-  <div
-    class="pointer-events-none absolute inset-0 hidden bg-[linear-gradient(90deg,rgba(22,6,10,0.5)_0%,rgba(22,6,10,0)_20%,rgba(22,6,10,0)_78%,rgba(22,6,10,0.42)_100%)] lg:block"
-    aria-hidden="true"
-  ></div>
-
-  <div
-    class="pointer-events-none absolute inset-0 hidden lg:block"
-    aria-hidden="true"
-  >
-    <svg
-      class="h-full w-full"
-      viewBox="0 0 1440 900"
-      preserveAspectRatio="xMidYMid slice"
-    >
-      <ellipse
-        class="scribble gold"
-        cx="250"
-        cy="210"
-        rx="128"
-        ry="44"
-      ></ellipse>
-      <path class="scribble" d="M372 224c68-26 116-6 168 16"></path>
-      <path class="scribble" d="M522 236l26 8-22 20"></path>
-      <path class="scribble gold" d="M168 560c42 16 72 6 108-8"></path>
-      <path class="scribble gold" d="M266 548l20 4-14 16"></path>
-      <path class="scribble" d="M980 720c50-34 92-26 130-6"></path>
-      <path class="scribble" d="M1094 708l16 10-20 12"></path>
-    </svg>
-    <p class="font-hand absolute top-[16%] left-[7%] text-[1.7rem] leading-none text-cream">
-      {noteScholar}
-    </p>
-    <p class="font-hand absolute top-[58%] left-[5%] text-[1.7rem] leading-none text-gold">
-      {noteSince}
-    </p>
-    <p class="font-hand absolute right-[7%] bottom-[18%] text-[1.7rem] leading-none text-cream">
-      {noteMentor}
-    </p>
-    <p class="font-hand absolute bottom-[7%] left-[5%] text-[1.65rem] leading-none text-gold">
-      {noteBook}
-    </p>
+  <div class="relative min-h-0 flex-1 overflow-hidden">
+    <img
+      src="/photos/mphil-graduation.jpg"
+      alt="Samia Shaikh at her M.Phil. convocation on stage at Greenwich University"
+      width="2048"
+      height="1365"
+      fetchpriority="high"
+      decoding="async"
+      class="hero-photo pointer-events-none absolute inset-0 h-full w-full object-cover object-[62%_42%] sm:object-[center_48%]"
+    />
+    <div
+      class="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_58%,rgba(74,20,32,0.28)_100%)]"
+      aria-hidden="true"
+    ></div>
+    <div
+      class="pointer-events-none absolute inset-x-0 bottom-0 h-8 bg-gradient-to-b from-transparent to-[#4A1420]"
+      aria-hidden="true"
+    ></div>
+    <canvas
+      class="hero-doodle absolute inset-0 z-10 h-full w-full"
+      aria-hidden="true"
+    ></canvas>
   </div>
 
-  <canvas
-    class="hero-doodle absolute inset-0 z-10 h-full w-full"
-    aria-hidden="true"
-  ></canvas>
+  <div class="relative shrink-0 px-4 pt-3 pb-4 sm:px-8 sm:pt-3 sm:pb-5 lg:pl-24">
+    <div
+      class="board relative z-20 mx-auto mb-3 flex w-fit flex-row gap-0.5 rounded-full border border-[#C9A96E]/30 bg-[#4A1420]/80 p-1 backdrop-blur-sm sm:absolute sm:top-1/2 sm:left-4 sm:mx-0 sm:mb-0 sm:-translate-y-1/2 sm:flex-col sm:gap-1 sm:p-1.5"
+      role="toolbar"
+      aria-label="Whiteboard"
+    >
+      <button
+        class={tool}
+        type="button"
+        data-tool="cursor"
+        aria-pressed="true"
+        aria-label="Cursor"
+      >
+        <svg class="h-4 w-4" viewBox="0 0 24 24" aria-hidden="true">
+          <path fill="currentColor" d="M6.2 3.6l4.4 15.2 2-5.1 5.4-1.5z"></path>
+        </svg>
+      </button>
+      <span class={tool} aria-hidden="true">
+        <svg class="h-4 w-4" viewBox="0 0 24 24">
+          <rect
+            x="6"
+            y="6.5"
+            width="12"
+            height="11"
+            rx="1.5"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.6"
+          ></rect>
+        </svg>
+      </span>
+      <span class={tool} aria-hidden="true">
+        <svg class="h-4 w-4" viewBox="0 0 24 24">
+          <circle
+            cx="12"
+            cy="12"
+            r="6"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.6"
+          ></circle>
+        </svg>
+      </span>
+      <button
+        class={tool}
+        type="button"
+        data-tool="pen"
+        aria-pressed="false"
+        aria-label="Pen. Draw on the photo."
+      >
+        <svg class="h-4 w-4" viewBox="0 0 24 24" aria-hidden="true">
+          <path
+            d="M14.2 5.2l4.6 4.6L9.4 19.2 4.8 19.6 5.2 15z"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.6"
+            stroke-linejoin="round"
+          ></path>
+        </svg>
+      </button>
+      <span class={tool} aria-hidden="true">
+        <svg class="h-4 w-4" viewBox="0 0 24 24">
+          <path
+            d="M8 6.5h8M12 6.5V18"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.6"
+            stroke-linecap="round"
+          ></path>
+        </svg>
+      </span>
+      <button
+        class={tool}
+        type="button"
+        data-tool="eraser"
+        aria-pressed="false"
+        aria-label="Eraser"
+      >
+        <svg class="h-4 w-4" viewBox="0 0 24 24" aria-hidden="true">
+          <path
+            d="M14.5 5.5l4 4-7.2 7.2H8l-3.2-3.2zM5 18.5h9"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.6"
+            stroke-linejoin="round"
+          ></path>
+        </svg>
+      </button>
+      <button
+        class="rounded-full px-1 py-1 text-[0.65rem] tracking-wide text-cream"
+        type="button"
+        data-tool="clear"
+        aria-label="Clear drawing"
+      >
+        Clear
+      </button>
+    </div>
 
-  <div
-    class="board absolute top-[18%] left-2 z-20 flex flex-col gap-0.5 rounded-full border border-cream/30 bg-[rgba(22,6,10,0.45)] p-1 backdrop-blur-sm sm:top-1/2 sm:left-3 sm:-translate-y-1/2 sm:gap-1 sm:p-1.5 lg:left-5"
-    role="toolbar"
-    aria-label="Whiteboard"
-  >
-    <button
-      class={tool}
-      type="button"
-      data-tool="cursor"
-      aria-pressed="true"
-      aria-label="Cursor"
-    >
-      <svg class="h-4 w-4" viewBox="0 0 24 24" aria-hidden="true">
-        <path fill="currentColor" d="M6.2 3.6l4.4 15.2 2-5.1 5.4-1.5z"></path>
-      </svg>
-    </button>
-    <span class={tool} aria-hidden="true">
-      <svg class="h-4 w-4" viewBox="0 0 24 24">
-        <rect
-          x="6"
-          y="6.5"
-          width="12"
-          height="11"
-          rx="1.5"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="1.6"
-        ></rect>
-      </svg>
-    </span>
-    <span class={tool} aria-hidden="true">
-      <svg class="h-4 w-4" viewBox="0 0 24 24">
-        <circle
-          cx="12"
-          cy="12"
-          r="6"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="1.6"
-        ></circle>
-      </svg>
-    </span>
-    <button
-      class={tool}
-      type="button"
-      data-tool="pen"
-      aria-pressed="false"
-      aria-label="Pen. Draw on the photo."
-    >
-      <svg class="h-4 w-4" viewBox="0 0 24 24" aria-hidden="true">
-        <path
-          d="M14.2 5.2l4.6 4.6L9.4 19.2 4.8 19.6 5.2 15z"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="1.6"
-          stroke-linejoin="round"
-        ></path>
-      </svg>
-    </button>
-    <span class={tool} aria-hidden="true">
-      <svg class="h-4 w-4" viewBox="0 0 24 24">
-        <path
-          d="M8 6.5h8M12 6.5V18"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="1.6"
-          stroke-linecap="round"
-        ></path>
-      </svg>
-    </span>
-    <button
-      class={tool}
-      type="button"
-      data-tool="eraser"
-      aria-pressed="false"
-      aria-label="Eraser"
-    >
-      <svg class="h-4 w-4" viewBox="0 0 24 24" aria-hidden="true">
-        <path
-          d="M14.5 5.5l4 4-7.2 7.2H8l-3.2-3.2zM5 18.5h9"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="1.6"
-          stroke-linejoin="round"
-        ></path>
-      </svg>
-    </button>
-    <button
-      class="rounded-full px-1 py-1 text-[0.65rem] tracking-wide text-cream"
-      type="button"
-      data-tool="clear"
-      aria-label="Clear drawing"
-    >
-      Clear
-    </button>
-  </div>
-
-  <div class="relative z-10 mx-auto mt-auto flex w-full max-w-[920px] flex-col items-center px-4 pt-28 pb-10 pl-[4.25rem] text-center sm:min-h-[calc(100svh-2.25rem)] sm:justify-end sm:px-8 sm:pt-36 sm:pb-16">
-    <h1
-      id="hero-title"
-      class="text-[clamp(2.85rem,12vw,7.2rem)] leading-[0.9] text-white [text-shadow:0_2px_18px_rgba(22,6,10,0.55)]"
-    >
-      <span class="rise-in block font-[560] not-italic">Samia</span>
-      <em class="rise-in rise-d2 block font-[500] italic">Shaikh</em>
-    </h1>
-    <p class="rise-in rise-d2 mt-4 text-base text-cream [text-shadow:0_1px_12px_rgba(22,6,10,0.65)] sm:text-lg">
-      {site.tagline}
-    </p>
-    <ul class="rise-in rise-d3 mt-4 flex list-none flex-wrap justify-center gap-x-4 gap-y-1 p-0 text-sm text-foam lg:hidden">
-      {hero.notes.map((note) => (
-        <li>{note}</li>
-      ))}
-    </ul>
-    <p class="rise-in rise-d3 mx-auto mt-5 max-w-xl text-[1.02rem] leading-relaxed text-cream/95 [text-shadow:0_1px_12px_rgba(22,6,10,0.65)]">
-      {hero.intro}
-    </p>
-    <div class="rise-in rise-d4 mt-6 flex flex-wrap justify-center gap-3">
-      <a class={solid} href={contact}>
-        {hero.primary}
-      </a>
-      <a class={ghost} href={desk}>
-        {hero.secondary}
-      </a>
+    <div class="relative z-10 mx-auto flex w-full max-w-[760px] flex-col items-center text-center">
+      <p class="mb-1 hidden flex-wrap items-center justify-center gap-x-5 gap-y-0.5 font-hand text-[1.35rem] leading-none text-gold lg:flex">
+        <span>{noteScholar}</span>
+        <span>{noteSince}</span>
+        <span>{noteMentor}</span>
+        <span>{noteBook}</span>
+      </p>
+      <h1
+        id="hero-title"
+        class="text-[clamp(2.2rem,4.4vw,3.6rem)] leading-[0.92] text-cream"
+      >
+        <span class="rise-in block font-[560] not-italic">Samia</span>
+        <em class="rise-in rise-d2 block font-[500] italic">Shaikh</em>
+      </h1>
+      <p class="rise-in rise-d2 mt-2 text-sm text-foam sm:text-base">
+        {site.tagline}
+      </p>
+      <p class="rise-in rise-d3 mx-auto mt-2 max-w-xl text-[0.95rem] leading-snug text-cream/95">
+        {hero.intro}
+      </p>
+      <div class="rise-in rise-d4 mt-3 flex flex-wrap justify-center gap-3">
+        <a class={solid} href={contact}>
+          {hero.primary}
+        </a>
+        <a class={ghost} href={desk}>
+          {hero.secondary}
+        </a>
+      </div>
     </div>
   </div>
 </section>
