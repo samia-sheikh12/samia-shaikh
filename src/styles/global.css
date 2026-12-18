@@ -140,16 +140,30 @@
 
 .home-header {
   color: #f8f1e7;
-  background: color-mix(in srgb, #4a1420 85%, transparent);
-  border-bottom: 1px solid color-mix(in srgb, #c9a96e 20%, transparent);
-  -webkit-backdrop-filter: blur(12px);
-  backdrop-filter: blur(12px);
+  background: transparent;
+  border-bottom-color: transparent;
+}
+
+@supports (animation-timeline: scroll()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .home-header {
+      color: var(--nav-fg);
+      background: var(--nav-bg);
+      animation-name: nav-solidify;
+      animation-duration: auto;
+      animation-timing-function: linear;
+      animation-fill-mode: both;
+      animation-timeline: scroll(root);
+      animation-range: 40px 180px;
+    }
+  }
 }
 
 .home-header:has(#nav-toggle:checked) {
-  color: #f8f1e7;
-  background: #4a1420;
-  border-bottom-color: color-mix(in srgb, #c9a96e 20%, transparent);
+  color: var(--color-ink);
+  background: var(--color-paper);
+  border-bottom-color: rgba(44, 36, 31, 0.12);
+  animation: none;
 }
 
 .menu-open {
