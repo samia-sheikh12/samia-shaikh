@@ -1,5 +1,7 @@
 ---
-import { about } from "../config";
+import { Picture } from "astro:assets";
+import portrait from "../assets/portrait.jpg";
+import { about, photos } from "../config";
 
 const reveals = ["reveal", "reveal-2", "reveal-3", "reveal-4"];
 ---
@@ -12,18 +14,32 @@ const reveals = ["reveal", "reveal-2", "reveal-3", "reveal-4"];
         {about.heading}
       </h2>
     </header>
-    <div class="grid items-start gap-6 lg:grid-cols-[1.4fr_0.8fr]">
-      <div class="reveal space-y-4 text-[1.05rem]">
-        {about.paragraphs.map((paragraph) => (
-          <p class="m-0">{paragraph}</p>
-        ))}
+    <div class="grid items-start gap-6 lg:grid-cols-[1.15fr_0.85fr]">
+      <div class="grid gap-6">
+        <div class="reveal space-y-4 text-[1.05rem]">
+          {about.paragraphs.map((paragraph) => (
+            <p class="m-0">{paragraph}</p>
+          ))}
+        </div>
+        <p class="reveal-2 m-0 rounded-2xl bg-maroon px-5 py-5 text-cream">
+          <span class="mb-2 block text-xs font-semibold tracking-[0.14em] text-gold uppercase">
+            {about.role.label}
+          </span>
+          {about.role.text}
+        </p>
       </div>
-      <p class="reveal-2 m-0 rounded-2xl bg-maroon px-5 py-5 text-cream">
-        <span class="mb-2 block text-xs font-semibold tracking-[0.14em] text-gold uppercase">
-          {about.role.label}
-        </span>
-        {about.role.text}
-      </p>
+      <figure class="reveal-2 m-0 overflow-hidden rounded-2xl border border-maroon/15 bg-paper shadow-[0_18px_40px_rgba(74,20,32,0.08)]">
+        <Picture
+          src={portrait}
+          formats={["avif", "webp"]}
+          widths={[480, 720, 960]}
+          sizes="(min-width: 1024px) 420px, 90vw"
+          alt={photos.portrait.alt}
+          loading="lazy"
+          decoding="async"
+          class="h-auto w-full"
+        />
+      </figure>
     </div>
     <dl class="mt-8 grid gap-px overflow-hidden rounded-2xl border border-ink/10 bg-ink/10 sm:grid-cols-2 min-[1100px]:grid-cols-4">
       {about.facts.map((fact, index) => (

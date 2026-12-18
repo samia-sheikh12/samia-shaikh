@@ -84,11 +84,6 @@ export const education = {
       school: "Greenwich University",
       detail: "",
       current: false,
-      image: {
-        src: "/photos/mphil-graduation.jpg",
-        alt: "Samia Shaikh at her M.Phil. convocation on stage at Greenwich University",
-        caption: "M.Phil. Convocation, Greenwich University",
-      },
     },
     {
       title: "Master's in Education",
