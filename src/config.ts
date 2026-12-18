@@ -11,11 +11,11 @@ export const site = {
   name: "Samia Shaikh",
   url: "https://samiashaikh.com",
   email: "contact@samiashaikh.com",
-  location: "Karachi, Pakistan",
+  location: "Working worldwide",
   title: "Samia Shaikh · Educator, PhD Scholar & Research Mentor",
   tagline: "Educator · PhD Scholar in Education · Research Mentor",
   description:
-    "Samia Shaikh is a Karachi educator and PhD scholar. She teaches, mentors researchers, and is the author of the forthcoming book I Never Said Your Name.",
+    "Samia Shaikh is an educator and PhD scholar working worldwide. She teaches, mentors researchers, and is the author of the forthcoming book I Never Said Your Name.",
   locale: "en",
   ogImage: "/og.png",
   /** Replace each href with Samia's own profile URL. */
@@ -53,17 +53,17 @@ export const photos = {
 export const about = {
   heading: "About",
   paragraphs: [
-    "Samia Shaikh is an educator based in Karachi, Pakistan. She has taught from primary to university level in Karachi and Hyderabad since 2016. She speaks English and Urdu.",
-    "She is a Program Manager in the Computer Science Department at Denning Institute (DITE), Karachi. She is also a PhD scholar in Education, a research mentor, and the author of a forthcoming book.",
+    "Samia Shaikh is an educator working worldwide. Since 2016 she has taught from primary to university level, online with students, researchers, institutions, and audiences around the world. She speaks English and Urdu.",
+    "She is a Program Manager in the Computer Science Department at Denning Institute (DITE). She is also a PhD scholar in Education, a research mentor, and the author of a forthcoming book.",
   ],
   role: {
     label: "Currently",
-    text: "A Program Manager in the Computer Science Department at Denning Institute (DITE), Karachi.",
+    text: "A Program Manager in the Computer Science Department at Denning Institute (DITE).",
   },
   facts: [
-    { label: "Based in", value: "Karachi, Pakistan" },
+    { label: "Working", value: "Worldwide" },
     { label: "Teaching since", value: "2016, primary to university" },
-    { label: "Classrooms", value: "Karachi and Hyderabad" },
+    { label: "Online with", value: "Students worldwide" },
     { label: "Languages", value: "English and Urdu" },
   ],
 } as const;
@@ -75,13 +75,13 @@ export const education = {
   items: [
     {
       title: "PhD in Education",
-      school: "Greenwich University, Karachi",
+      school: "Greenwich University",
       detail: "",
       current: true,
     },
     {
       title: "M.Phil in Education",
-      school: "Greenwich University, Karachi",
+      school: "Greenwich University",
       detail: "",
       current: false,
     },
@@ -123,14 +123,14 @@ export const research = {
   intro:
     "Samia's doctoral work listens to students whose earlier schooling still shapes how they learn.",
   question:
-    "How do Master's students in Karachi, from a Matric background and with learning difficulties during their bachelor's studies, experience social-emotional learning?",
+    "How do Master's students from a Matric background, who faced learning difficulties during their bachelor's studies, experience social-emotional learning?",
   body: [
-    "The study follows Master's students in Karachi who completed Matric and then faced learning difficulties during their bachelor's degrees. Using narrative inquiry, it asks how they experience social-emotional learning (SEL), and what those accounts show about support, teaching, and the move into postgraduate study.",
+    "The study follows Master's students who completed Matric and then faced learning difficulties during their bachelor's degrees. Using narrative inquiry, it asks how they experience social-emotional learning (SEL), and what those accounts show about support, teaching, and the move into postgraduate study.",
   ],
   chips: [
     "Narrative inquiry",
     "Social-emotional learning",
-    "Karachi",
+    "Postgraduate study",
     "Matric background",
   ],
   interview: {
@@ -147,7 +147,7 @@ export const researchDesk = {
   heading: "Research Desk",
   byline: "by Samia Shaikh",
   intro:
-    "Research coaching, workshops, and templates for students and scholars who want clear, steady guidance on their own work.",
+    "Research coaching, workshops, and templates for students and scholars worldwide who want clear, steady guidance on their own work.",
   offerings: [
     {
       title: "Research coaching",
@@ -171,7 +171,7 @@ export const researchDesk = {
 export const teaching = {
   heading: "Teaching & tutoring",
   intro:
-    "Samia teaches and tutors across education and English, from foundational study to professional programmes.",
+    "Samia teaches and tutors across education and English, online and worldwide, from foundational study to professional programmes.",
   subjects: [
     {
       title: "Educational psychology",
@@ -222,7 +222,7 @@ export const recognition = {
       when: "2026",
       title:
         "Sitara-e-Pakistan Awards 2026, Honors of the State (Investiture Ceremony)",
-      text: "Recognised for excellence and national service. Celebrated by Greenwich University, Karachi.",
+      text: "Recognised for excellence and national service. Celebrated by Greenwich University.",
       featured: true,
     },
     {
@@ -241,7 +241,7 @@ export const recognition = {
 export const contact = {
   heading: "Contact",
   intro:
-    "For teaching, Research Desk, or a note about the book, write to Samia. The form opens an email in your mail app. Nothing you type is stored on this website.",
+    "For teaching, Research Desk, or a note about the book, write to Samia. She works online with students, researchers, institutions, and audiences worldwide. The form opens an email in your mail app. Nothing you type is stored on this website.",
   topics: [
     "General message",
     "Research Desk enquiry",
@@ -252,9 +252,9 @@ export const contact = {
 } as const;
 
 export const hero = {
-  eyebrow: "Karachi, Pakistan",
+  eyebrow: "Working worldwide",
   intro:
-    "Samia teaches, mentors, and studies education from Karachi. Her work stays close to students — from primary classrooms to postgraduate research — and to the question of how people learn when school has already been difficult.",
+    "Samia teaches, mentors, and studies education with students, researchers, institutions, and audiences worldwide. Her work stays close to students — from primary classrooms to postgraduate research — and to the question of how people learn when school has already been difficult.",
   primary: "Work with me",
   secondary: "Research Desk",
   since: "Teaching since 2016",
