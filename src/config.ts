@@ -224,6 +224,10 @@ export const recognition = {
         "Sitara-e-Pakistan Awards 2026, Honors of the State (Investiture Ceremony)",
       text: "Recognised for excellence and national service. Celebrated by Greenwich University.",
       featured: true,
+      trophy: {
+        src: "/photos/sitara-e-pakistan-trophy.jpg",
+        alt: "Sitara-e-Pakistan Awards trophy presented to MS. Samia Shaikh, Outstanding Scholar in Education",
+      },
     },
     {
       when: "November 2026",
