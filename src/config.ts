@@ -269,14 +269,14 @@ export const recognition = {
 export const contact = {
   heading: "Contact",
   intro:
-    "For teaching, Research Desk, or to order Silence Has Memory, write to Samia. She works online with students, researchers, institutions, and audiences worldwide. The form opens an email in your mail app. Nothing you type is stored on this website.",
+    "For teaching, Research Desk, or to order Silence Has Memory, write to Samia. She works online with students, researchers, institutions, and audiences worldwide. Send a message directly here—Samia will reply to your email.",
   topics: [
     "General message",
     "Research Desk enquiry",
     "Teaching and tutoring",
     "Buy this book",
   ],
-  submit: "Open email to send",
+  submit: "Send message",
 } as const;
 
 export const hero = {
