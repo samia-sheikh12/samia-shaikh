@@ -1,0 +1,334 @@
+---
+import { Picture } from "astro:assets";
+import portrait from "../assets/portrait.jpg";
+import { hero, photos, sectionHref, site } from "../config";
+
+const contact = sectionHref("#contact", Astro.url.pathname);
+const desk = sectionHref("#research-desk", Astro.url.pathname);
+const [noteScholar, noteSince, noteMentor, noteBook] = hero.notes;
+const solid =
+  "inline-flex items-center justify-center rounded-full bg-maroon px-5 py-2.5 text-[0.95rem] font-medium text-cream no-underline transition-transform duration-200 hover:-translate-y-0.5 motion-reduce:transition-none motion-reduce:hover:translate-y-0";
+const ghost =
+  "inline-flex items-center justify-center rounded-full border border-cream/80 bg-transparent px-5 py-2.5 text-[0.95rem] font-medium text-cream no-underline transition-transform duration-200 hover:-translate-y-0.5 motion-reduce:transition-none motion-reduce:hover:translate-y-0";
+const tool =
+  "grid h-8 w-8 place-items-center rounded-full text-cream/80 aria-pressed:bg-cream aria-pressed:text-maroon lg:h-9 lg:w-9";
+---
+
+<section
+  class="hero relative -mt-header flex min-h-[calc(100svh-4.75rem)] flex-col overflow-hidden text-cream sm:min-h-[calc(100svh-2.25rem)]"
+  aria-labelledby="hero-title"
+>
+  <Picture
+    src={portrait}
+    formats={["avif", "webp"]}
+    widths={[480, 800, 1200, 1600]}
+    sizes="100vw"
+    alt={photos.portrait.alt}
+    loading="eager"
+    fetchpriority="high"
+    decoding="async"
+    quality={70}
+    class="h-full w-full object-cover object-[50%_10%] lg:object-[78%_18%]"
+    pictureAttributes={{
+      class:
+        "hero-photo pointer-events-none absolute inset-x-0 -top-[8%] h-[118%] w-full",
+    }}
+  />
+  <div
+    class="pointer-events-none absolute inset-0 bg-[rgba(22,6,10,0.58)]"
+    aria-hidden="true"
+  ></div>
+  <div
+    class="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,rgba(22,6,10,0.35)_0%,rgba(22,6,10,0.08)_34%,rgba(22,6,10,0.55)_68%,rgba(22,6,10,0.78)_100%)] lg:bg-[radial-gradient(ellipse_at_center,rgba(22,6,10,0.5)_0%,rgba(22,6,10,0.18)_46%,rgba(22,6,10,0.55)_100%)]"
+    aria-hidden="true"
+  ></div>
+
+  <div
+    class="pointer-events-none absolute inset-0 hidden lg:block"
+    aria-hidden="true"
+  >
+    <svg
+      class="h-full w-full"
+      viewBox="0 0 1440 900"
+      preserveAspectRatio="xMidYMid slice"
+    >
+      <ellipse
+        class="scribble gold"
+        cx="250"
+        cy="210"
+        rx="128"
+        ry="44"
+      ></ellipse>
+      <path class="scribble" d="M372 224c68-26 116-6 168 16"></path>
+      <path class="scribble" d="M522 236l26 8-22 20"></path>
+      <path class="scribble gold" d="M168 560c42 16 72 6 108-8"></path>
+      <path class="scribble gold" d="M266 548l20 4-14 16"></path>
+      <path class="scribble" d="M980 720c50-34 92-26 130-6"></path>
+      <path class="scribble" d="M1094 708l16 10-20 12"></path>
+    </svg>
+    <p class="font-hand absolute top-[16%] left-[7%] text-[1.7rem] leading-none text-cream">
+      {noteScholar}
+    </p>
+    <p class="font-hand absolute top-[58%] left-[5%] text-[1.7rem] leading-none text-gold">
+      {noteSince}
+    </p>
+    <p class="font-hand absolute right-[7%] bottom-[18%] text-[1.7rem] leading-none text-cream">
+      {noteMentor}
+    </p>
+    <p class="font-hand absolute bottom-[11%] left-[30%] text-[1.65rem] leading-none text-gold">
+      {noteBook}
+    </p>
+  </div>
+
+  <canvas
+    class="hero-doodle absolute inset-0 z-10 h-full w-full"
+    aria-hidden="true"
+  ></canvas>
+
+  <div
+    class="board absolute top-[18%] left-2 z-20 flex flex-col gap-0.5 rounded-full border border-cream/30 bg-[rgba(22,6,10,0.45)] p-1 backdrop-blur-sm sm:top-1/2 sm:left-3 sm:-translate-y-1/2 sm:gap-1 sm:p-1.5 lg:left-5"
+    role="toolbar"
+    aria-label="Whiteboard"
+  >
+    <button
+      class={tool}
+      type="button"
+      data-tool="cursor"
+      aria-pressed="true"
+      aria-label="Cursor"
+    >
+      <svg class="h-4 w-4" viewBox="0 0 24 24" aria-hidden="true">
+        <path fill="currentColor" d="M6.2 3.6l4.4 15.2 2-5.1 5.4-1.5z"></path>
+      </svg>
+    </button>
+    <span class={tool} aria-hidden="true">
+      <svg class="h-4 w-4" viewBox="0 0 24 24">
+        <rect
+          x="6"
+          y="6.5"
+          width="12"
+          height="11"
+          rx="1.5"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.6"
+        ></rect>
+      </svg>
+    </span>
+    <span class={tool} aria-hidden="true">
+      <svg class="h-4 w-4" viewBox="0 0 24 24">
+        <circle
+          cx="12"
+          cy="12"
+          r="6"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.6"
+        ></circle>
+      </svg>
+    </span>
+    <button
+      class={tool}
+      type="button"
+      data-tool="pen"
+      aria-pressed="false"
+      aria-label="Pen. Draw on the photo."
+    >
+      <svg class="h-4 w-4" viewBox="0 0 24 24" aria-hidden="true">
+        <path
+          d="M14.2 5.2l4.6 4.6L9.4 19.2 4.8 19.6 5.2 15z"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.6"
+          stroke-linejoin="round"
+        ></path>
+      </svg>
+    </button>
+    <span class={tool} aria-hidden="true">
+      <svg class="h-4 w-4" viewBox="0 0 24 24">
+        <path
+          d="M8 6.5h8M12 6.5V18"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.6"
+          stroke-linecap="round"
+        ></path>
+      </svg>
+    </span>
+    <button
+      class={tool}
+      type="button"
+      data-tool="eraser"
+      aria-pressed="false"
+      aria-label="Eraser"
+    >
+      <svg class="h-4 w-4" viewBox="0 0 24 24" aria-hidden="true">
+        <path
+          d="M14.5 5.5l4 4-7.2 7.2H8l-3.2-3.2zM5 18.5h9"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.6"
+          stroke-linejoin="round"
+        ></path>
+      </svg>
+    </button>
+    <button
+      class="rounded-full px-1 py-1 text-[0.65rem] tracking-wide text-cream"
+      type="button"
+      data-tool="clear"
+      aria-label="Clear drawing"
+    >
+      Clear
+    </button>
+  </div>
+
+  <div class="relative z-10 mx-auto mt-auto flex w-full max-w-[920px] flex-col items-center px-4 pt-28 pb-8 pl-[4.25rem] text-center sm:min-h-[calc(100svh-2.25rem)] sm:justify-center sm:px-8 sm:pt-32 sm:pb-16">
+    <h1
+      id="hero-title"
+      class="text-[clamp(2.85rem,12vw,7.2rem)] leading-[0.9] text-white"
+    >
+      <span class="rise-in block font-[560] not-italic">Samia</span>
+      <em class="rise-in rise-d2 block font-[500] italic">Shaikh</em>
+    </h1>
+    <p class="rise-in rise-d2 mt-4 text-base text-cream sm:text-lg">
+      {site.tagline}
+    </p>
+    <ul class="rise-in rise-d3 mt-4 flex list-none flex-wrap justify-center gap-x-4 gap-y-1 p-0 text-sm text-foam lg:hidden">
+      {hero.notes.map((note) => (
+        <li>{note}</li>
+      ))}
+    </ul>
+    <p class="rise-in rise-d3 mx-auto mt-5 max-w-xl text-[1.02rem] leading-relaxed text-cream/95">
+      {hero.intro}
+    </p>
+    <div class="rise-in rise-d4 mt-6 flex flex-wrap justify-center gap-3">
+      <a class={solid} href={contact}>
+        {hero.primary}
+      </a>
+      <a class={ghost} href={desk}>
+        {hero.secondary}
+      </a>
+    </div>
+  </div>
+</section>
+
+<script>
+  const boot = () => {
+    const root = document.querySelector(".hero");
+    if (!(root instanceof HTMLElement) || root.dataset.ready === "true") return;
+    const canvas = root.querySelector(".hero-doodle");
+    const board = root.querySelector(".board");
+
+    if (canvas instanceof HTMLCanvasElement && board instanceof HTMLElement) {
+      root.dataset.ready = "true";
+      const context = canvas.getContext("2d");
+      if (context) {
+        let tool = "cursor";
+        let drawing = false;
+        let last = { x: 0, y: 0 };
+
+        const resize = () => {
+          const rect = canvas.getBoundingClientRect();
+          const ratio = Math.min(window.devicePixelRatio || 1, 2);
+          const snapshot = document.createElement("canvas");
+          snapshot.width = canvas.width;
+          snapshot.height = canvas.height;
+          const saved = snapshot.getContext("2d");
+          if (saved && canvas.width > 0) saved.drawImage(canvas, 0, 0);
+          canvas.width = Math.max(1, Math.round(rect.width * ratio));
+          canvas.height = Math.max(1, Math.round(rect.height * ratio));
+          context.setTransform(ratio, 0, 0, ratio, 0, 0);
+          if (saved && snapshot.width > 0) {
+            context.drawImage(
+              snapshot,
+              0,
+              0,
+              snapshot.width / ratio,
+              snapshot.height / ratio,
+            );
+          }
+        };
+
+        const point = (event: PointerEvent) => {
+          const rect = canvas.getBoundingClientRect();
+          return { x: event.clientX - rect.left, y: event.clientY - rect.top };
+        };
+
+        const paint = (event: PointerEvent) => {
+          const next = point(event);
+          context.lineCap = "round";
+          context.lineJoin = "round";
+          if (tool === "eraser") {
+            context.globalCompositeOperation = "destination-out";
+            context.strokeStyle = "rgba(0,0,0,1)";
+            context.lineWidth = 28;
+          } else {
+            context.globalCompositeOperation = "source-over";
+            context.strokeStyle = "#F8F1E7";
+            context.lineWidth = 3.2;
+          }
+          context.beginPath();
+          context.moveTo(last.x, last.y);
+          context.lineTo(next.x, next.y);
+          context.stroke();
+          last = next;
+        };
+
+        const setTool = (next: string) => {
+          tool = next;
+          root.dataset.draw =
+            next === "pen" || next === "eraser" ? next : "cursor";
+          for (const button of board.querySelectorAll<HTMLButtonElement>(
+            "[data-tool]",
+          )) {
+            if (button.dataset.tool === "clear") continue;
+            button.setAttribute(
+              "aria-pressed",
+              button.dataset.tool === tool ? "true" : "false",
+            );
+          }
+        };
+
+        board.addEventListener("click", (event) => {
+          const button = (event.target as Element | null)?.closest("button");
+          if (!(button instanceof HTMLButtonElement)) return;
+          const name = button.dataset.tool ?? "cursor";
+          if (name === "clear") {
+            context.save();
+            context.setTransform(1, 0, 0, 1, 0, 0);
+            context.clearRect(0, 0, canvas.width, canvas.height);
+            context.restore();
+            setTool("cursor");
+            return;
+          }
+          setTool(name);
+        });
+
+        canvas.addEventListener("pointerdown", (event) => {
+          if (tool !== "pen" && tool !== "eraser") return;
+          drawing = true;
+          last = point(event);
+          canvas.setPointerCapture(event.pointerId);
+          paint(event);
+        });
+
+        canvas.addEventListener("pointermove", (event) => {
+          if (!drawing) return;
+          paint(event);
+        });
+
+        const stop = () => {
+          drawing = false;
+        };
+        canvas.addEventListener("pointerup", stop);
+        canvas.addEventListener("pointercancel", stop);
+
+        resize();
+        const observer = new ResizeObserver(() => resize());
+        observer.observe(root);
+      }
+    }
+  };
+
+  document.addEventListener("astro:page-load", boot);
+</script>

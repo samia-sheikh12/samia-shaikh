@@ -1,0 +1,47 @@
+---
+import { sectionHref, teaching } from "../config";
+
+const href = sectionHref("#contact", Astro.url.pathname);
+---
+
+<section
+  class="bg-blush py-16 lg:py-24"
+  id="teaching"
+  aria-labelledby="teaching-title"
+>
+  <div class="mx-auto w-[min(1120px,calc(100%-2.5rem))]">
+    <header class="reveal mb-6">
+      <p class="font-serif text-xl font-medium text-maroon italic">05</p>
+      <h2 id="teaching-title" class="mt-2 text-[clamp(2.05rem,4vw,3.15rem)]">
+        {teaching.heading}
+      </h2>
+      <p class="mt-3 max-w-2xl text-muted">{teaching.intro}</p>
+    </header>
+    <ul class="m-0 list-none border-t border-ink/10 p-0">
+      {teaching.subjects.map((subject, index) => (
+        <li
+          class:list={[
+            index % 2 === 0 ? "reveal" : "reveal-2",
+            "grid grid-cols-[auto_1fr] gap-4 border-b border-ink/10 py-4",
+          ]}
+        >
+          <p class="m-0 font-serif text-lg text-maroon italic">
+            {String(index + 1).padStart(2, "0")}
+          </p>
+          <div>
+            <h3 class="text-[1.35rem]">{subject.title}</h3>
+            <p class="m-0 mt-1 text-muted">{subject.text}</p>
+          </div>
+        </li>
+      ))}
+    </ul>
+    <p class="reveal mt-6">
+      <a
+        class="relative font-semibold text-maroon no-underline after:absolute after:bottom-0 after:left-0 after:h-px after:w-full after:origin-left after:scale-x-0 after:bg-current after:transition-transform after:duration-300 hover:after:scale-x-100 motion-reduce:after:transition-none"
+        href={href}
+      >
+        Ask about teaching
+      </a>
+    </p>
+  </div>
+</section>

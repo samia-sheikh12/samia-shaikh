@@ -1,0 +1,345 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Outfit Variable", "Segoe UI", sans-serif;
+  --font-serif: "Fraunces Variable", Georgia, "Times New Roman", serif;
+  --font-hand: Caveat, cursive;
+  --color-ink: #2c241f;
+  --color-muted: #5c4e45;
+  --color-maroon: #6b1e2e;
+  --color-maroon-deep: #4a1420;
+  --color-cream: #f8f1e7;
+  --color-paper: #fffbf6;
+  --color-stone: #f1e6d6;
+  --color-gold: #c9a96e;
+  --color-gold-deep: #8a6a3e;
+  --color-foam: #e7d9c8;
+  --color-blush: #f6ebe0;
+  --color-danger: #8d3b32;
+  --spacing-header: 4.75rem;
+}
+
+@font-face {
+  font-family: "Fraunces Variable";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("../../node_modules/@fontsource-variable/fraunces/files/fraunces-latin-opsz-normal.woff2")
+    format("woff2");
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC,
+    U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212,
+    U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "Fraunces Variable";
+  font-style: italic;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("../../node_modules/@fontsource-variable/fraunces/files/fraunces-latin-opsz-italic.woff2")
+    format("woff2");
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC,
+    U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212,
+    U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "Outfit Variable";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("../../node_modules/@fontsource-variable/outfit/files/outfit-latin-wght-normal.woff2")
+    format("woff2");
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC,
+    U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212,
+    U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: Caveat;
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../../node_modules/@fontsource/caveat/files/caveat-latin-400-normal.woff2")
+    format("woff2");
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC,
+    U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212,
+    U+2215, U+FEFF, U+FFFD;
+}
+
+@property --nav-fg {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #2c241f;
+}
+
+@property --nav-bg {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #f8f1e7;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: var(--spacing-header);
+  }
+
+  body {
+    margin: 0;
+    background: var(--color-cream);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: 1.05rem;
+    line-height: 1.65;
+    font-weight: 400;
+    font-synthesis: none;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-serif);
+    font-weight: 560;
+    letter-spacing: -0.03em;
+    line-height: 1.05;
+    text-wrap: balance;
+    font-optical-sizing: auto;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  ::selection {
+    background: #6b1e2e;
+    color: #f8f1e7;
+  }
+
+  :focus-visible {
+    outline: 2px solid #6b1e2e;
+    outline-offset: 3px;
+  }
+}
+
+.hero :focus-visible,
+.on-dark :focus-visible {
+  outline-color: #c9a96e;
+}
+
+.site-header {
+  color: var(--color-ink);
+  background: color-mix(in srgb, var(--color-cream) 94%, transparent);
+  border-bottom: 1px solid rgba(44, 36, 31, 0.12);
+}
+
+@supports (animation-timeline: scroll()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .home-header {
+      color: var(--nav-fg);
+      background: var(--nav-bg);
+      border-bottom-color: transparent;
+      animation-name: nav-solidify;
+      animation-duration: auto;
+      animation-timing-function: linear;
+      animation-fill-mode: both;
+      animation-timeline: scroll(root);
+      animation-range: 40px 180px;
+    }
+  }
+}
+
+.home-header:has(#nav-toggle:checked) {
+  color: var(--color-ink);
+  background: var(--color-paper);
+  border-bottom-color: rgba(44, 36, 31, 0.12);
+  animation: none;
+}
+
+.menu-open {
+  display: none;
+}
+
+#nav-toggle:checked ~ label .menu-closed {
+  display: none;
+}
+
+#nav-toggle:checked ~ label .menu-open {
+  display: inline;
+}
+
+#nav-toggle:focus-visible + label {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+
+.scribble {
+  fill: none;
+  stroke: #f8f1e7;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.scribble.gold {
+  stroke: #c9a96e;
+}
+
+.hero-doodle {
+  pointer-events: none;
+}
+
+.hero[data-draw="pen"] .hero-doodle,
+.hero[data-draw="eraser"] .hero-doodle {
+  pointer-events: auto;
+  cursor: crosshair;
+}
+
+@keyframes draw-note {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes lift {
+  from {
+    transform: translateY(18px);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+@keyframes hero-drift {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(5%);
+  }
+}
+
+@keyframes nav-solidify {
+  from {
+    --nav-fg: #f8f1e7;
+    --nav-bg: transparent;
+  }
+  to {
+    --nav-fg: #2c241f;
+    --nav-bg: color-mix(in srgb, #f8f1e7 94%, transparent);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .scribble {
+    stroke-dasharray: 320;
+    stroke-dashoffset: 320;
+    animation: draw-note 1.5s ease forwards;
+  }
+
+  .scribble:nth-child(2) {
+    animation-delay: 0.15s;
+  }
+  .scribble:nth-child(3) {
+    animation-delay: 0.28s;
+  }
+  .scribble:nth-child(4) {
+    animation-delay: 0.4s;
+  }
+  .scribble:nth-child(5) {
+    animation-delay: 0.52s;
+  }
+  .scribble:nth-child(6) {
+    animation-delay: 0.64s;
+  }
+  .scribble:nth-child(7) {
+    animation-delay: 0.76s;
+  }
+
+  .rise-in {
+    animation: rise 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  .rise-d2 {
+    animation-delay: 0.12s;
+  }
+  .rise-d3 {
+    animation-delay: 0.24s;
+  }
+  .rise-d4 {
+    animation-delay: 0.36s;
+  }
+
+  @supports (animation-timeline: view()) {
+    .reveal,
+    .reveal-2,
+    .reveal-3,
+    .reveal-4 {
+      animation-name: lift;
+      animation-duration: auto;
+      animation-timing-function: linear;
+      animation-fill-mode: both;
+      animation-timeline: view();
+    }
+    .reveal {
+      animation-range: entry 0% cover 18%;
+    }
+    .reveal-2 {
+      animation-range: entry 5% cover 24%;
+    }
+    .reveal-3 {
+      animation-range: entry 10% cover 30%;
+    }
+    .reveal-4 {
+      animation-range: entry 15% cover 36%;
+    }
+  }
+
+  @supports (animation-timeline: scroll()) {
+    .hero-photo {
+      animation-name: hero-drift;
+      animation-duration: auto;
+      animation-timing-function: linear;
+      animation-fill-mode: both;
+      animation-timeline: scroll(root);
+      animation-range: 0 110vh;
+    }
+  }
+}
+
+#honour-dialog {
+  width: min(42rem, calc(100vw - 2rem));
+  max-height: calc(100vh - 2rem);
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+
+#honour-dialog::backdrop {
+  background: rgba(22, 6, 10, 0.84);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .scribble {
+    stroke-dashoffset: 0;
+  }
+}

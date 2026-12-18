@@ -1,0 +1,63 @@
+---
+import { research } from "../config";
+---
+
+<section
+  class="on-dark bg-maroon-deep py-16 text-cream lg:py-24"
+  id="research"
+  aria-labelledby="research-title"
+>
+  <div class="mx-auto w-[min(1120px,calc(100%-2.5rem))]">
+    <header class="reveal mb-8">
+      <p class="font-serif text-xl font-medium text-gold italic">03</p>
+      <h2 id="research-title" class="mt-2 text-[clamp(2.05rem,4vw,3.15rem)]">
+        {research.heading}
+      </h2>
+      <p class="mt-3 max-w-2xl text-foam">{research.intro}</p>
+    </header>
+    <div class="grid gap-8 lg:grid-cols-2">
+      <figure class="reveal m-0">
+        <blockquote class="m-0">
+          <p class="m-0 font-serif text-[clamp(1.55rem,2.5vw,2.15rem)] leading-snug font-medium text-cream italic">
+            {research.question}
+          </p>
+        </blockquote>
+        <figcaption class="mt-4 text-xs font-semibold tracking-[0.12em] text-gold uppercase">
+          Research question
+        </figcaption>
+      </figure>
+      <div class="reveal-2">
+        {research.body.map((paragraph) => (
+          <p class="m-0 text-foam">{paragraph}</p>
+        ))}
+        <ul class="mt-4 flex list-none flex-wrap gap-2 p-0">
+          {research.chips.map((chip) => (
+            <li class="rounded-full border border-gold/55 px-3 py-1 text-sm text-gold">
+              {chip}
+            </li>
+          ))}
+        </ul>
+        <aside class="mt-6 border-t border-cream/20 pt-4">
+          <p class="m-0 text-sm font-semibold text-gold">
+            {research.interview.outlet}
+            <span aria-hidden="true"> · </span>
+            <span class="sr-only">, </span>
+            {research.interview.when}
+          </p>
+          <p class="m-0 mt-1 text-foam">{research.interview.text}</p>
+          {research.interview.url && (
+            <a
+              class="mt-3 inline-block font-semibold text-gold"
+              href={research.interview.url}
+              rel="noopener noreferrer"
+              target="_blank"
+            >
+              {research.interview.linkLabel}
+              <span class="sr-only"> (opens in a new tab)</span>
+            </a>
+          )}
+        </aside>
+      </div>
+    </div>
+  </div>
+</section>

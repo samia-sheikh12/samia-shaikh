@@ -1,0 +1,9 @@
+dist
+.astro
+node_modules
+bun.lock
+package-lock.json
+*.png
+*.jpg
+*.woff2
+netlify.toml

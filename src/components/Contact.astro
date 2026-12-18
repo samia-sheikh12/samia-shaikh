@@ -1,0 +1,126 @@
+---
+import SocialList from "./SocialList.astro";
+import { contact, mailto, site } from "../config";
+
+const field =
+  "mt-1 w-full rounded-xl border border-ink/15 bg-paper px-3 py-2.5 text-ink";
+---
+
+<section class="py-16 lg:py-24" id="contact" aria-labelledby="contact-title">
+  <div class="mx-auto grid w-[min(1120px,calc(100%-2.5rem))] gap-4 lg:grid-cols-[1.3fr_0.7fr]">
+    <div class="reveal">
+      <header class="mb-4 flex items-baseline gap-4">
+        <p class="font-serif text-xl font-medium text-maroon italic">08</p>
+        <h2 id="contact-title" class="text-[clamp(2.05rem,4vw,3.15rem)]">
+          {contact.heading}
+        </h2>
+      </header>
+      <p class="text-muted" id="form-note">
+        {contact.intro}
+      </p>
+      <form
+        id="contact-form"
+        class="mt-5 grid gap-4"
+        action={`mailto:${site.email}`}
+        method="post"
+        enctype="text/plain"
+        aria-describedby="form-note"
+      >
+        <div>
+          <label class="text-sm font-medium" for="name">
+            Name{" "}
+            <span class="text-danger" aria-hidden="true">
+              *
+            </span>
+          </label>
+          <input
+            class={field}
+            id="name"
+            name="name"
+            type="text"
+            autocomplete="name"
+            required
+            maxlength="120"
+          />
+        </div>
+        <div>
+          <label class="text-sm font-medium" for="email">
+            Email{" "}
+            <span class="text-danger" aria-hidden="true">
+              *
+            </span>
+          </label>
+          <input
+            class={field}
+            id="email"
+            name="email"
+            type="email"
+            autocomplete="email"
+            required
+            maxlength="200"
+          />
+        </div>
+        <div>
+          <label class="text-sm font-medium" for="topic">
+            Topic
+          </label>
+          <select class={field} id="topic" name="topic">
+            {contact.topics.map((topic) => (
+              <option value={topic}>{topic}</option>
+            ))}
+          </select>
+        </div>
+        <div>
+          <label class="text-sm font-medium" for="message">
+            Message{" "}
+            <span class="text-danger" aria-hidden="true">
+              *
+            </span>
+          </label>
+          <textarea
+            class={field}
+            id="message"
+            name="message"
+            required
+            maxlength="1500"
+            rows="6"
+          ></textarea>
+        </div>
+        <p class="m-0 text-sm text-muted">
+          Required fields are marked with an asterisk.
+        </p>
+        <button
+          class="inline-flex w-fit items-center justify-center rounded-full bg-maroon px-5 py-2.5 text-[0.95rem] font-medium text-cream transition-transform duration-200 hover:-translate-y-0.5 motion-reduce:transition-none"
+          type="submit"
+        >
+          {contact.submit}
+        </button>
+      </form>
+    </div>
+    <aside
+      class="on-dark reveal-2 flex flex-col justify-end gap-6 rounded-2xl bg-maroon-deep px-6 py-8 text-cream"
+      aria-label="Direct contact"
+    >
+      <p
+        class="m-0 hidden font-serif text-7xl leading-none font-medium text-gold italic lg:block"
+        aria-hidden="true"
+      >
+        S
+      </p>
+      <div>
+        <p class="m-0 text-xs font-semibold tracking-[0.12em] text-gold uppercase">
+          Email
+        </p>
+        <a
+          class="mt-1 block text-lg text-cream break-all no-underline"
+          href={mailto("", "")}
+        >
+          {site.email}
+        </a>
+        <p class="m-0 mt-3 text-foam">{site.location}</p>
+        <p class="m-0 text-foam">English and Urdu</p>
+        <SocialList class="mt-4 text-cream" />
+      </div>
+    </aside>
+  </div>
+</section>

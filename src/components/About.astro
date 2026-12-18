@@ -1,0 +1,39 @@
+---
+import { about } from "../config";
+
+const reveals = ["reveal", "reveal-2", "reveal-3", "reveal-4"];
+---
+
+<section class="py-16 lg:py-24" id="about" aria-labelledby="about-title">
+  <div class="mx-auto w-[min(1120px,calc(100%-2.5rem))]">
+    <header class="reveal mb-8 flex items-baseline gap-4">
+      <p class="font-serif text-xl font-medium text-maroon italic">01</p>
+      <h2 id="about-title" class="text-[clamp(2.05rem,4vw,3.15rem)]">
+        {about.heading}
+      </h2>
+    </header>
+    <div class="grid items-start gap-6 lg:grid-cols-[1.4fr_0.8fr]">
+      <div class="reveal space-y-4 text-[1.05rem]">
+        {about.paragraphs.map((paragraph) => (
+          <p class="m-0">{paragraph}</p>
+        ))}
+      </div>
+      <p class="reveal-2 m-0 rounded-2xl bg-maroon px-5 py-5 text-cream">
+        <span class="mb-2 block text-xs font-semibold tracking-[0.14em] text-gold uppercase">
+          {about.role.label}
+        </span>
+        {about.role.text}
+      </p>
+    </div>
+    <dl class="mt-8 grid gap-px overflow-hidden rounded-2xl border border-ink/10 bg-ink/10 sm:grid-cols-2 min-[1100px]:grid-cols-4">
+      {about.facts.map((fact, index) => (
+        <div class:list={[reveals[index] ?? "reveal", "bg-paper px-4 py-4"]}>
+          <dt class="m-0 text-xs font-semibold tracking-[0.12em] text-gold-deep uppercase">
+            {fact.label}
+          </dt>
+          <dd class="m-0 mt-1 font-serif text-xl leading-snug">{fact.value}</dd>
+        </div>
+      ))}
+    </dl>
+  </div>
+</section>

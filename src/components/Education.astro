@@ -1,0 +1,45 @@
+---
+import { education } from "../config";
+---
+
+<section
+  class="bg-stone py-16 lg:py-24"
+  id="education"
+  aria-labelledby="education-title"
+>
+  <div class="mx-auto grid w-[min(1120px,calc(100%-2.5rem))] gap-8 lg:grid-cols-[0.85fr_1.15fr]">
+    <header class="reveal">
+      <p class="font-serif text-xl font-medium text-maroon italic">02</p>
+      <h2 id="education-title" class="mt-2 text-[clamp(2.05rem,4vw,3.15rem)]">
+        {education.heading}
+      </h2>
+      <p class="mt-3 text-muted">{education.intro}</p>
+    </header>
+    <ol class="m-0 list-none p-0">
+      {education.items.map((item, index) => (
+        <li
+          class:list={[
+            index % 2 === 0 ? "reveal" : "reveal-2",
+            "relative border-l border-gold-deep py-0 pr-0 pb-6 pl-6 last:pb-0",
+          ]}
+        >
+          <span
+            class:list={[
+              "absolute top-1.5 -left-[6px] h-2.5 w-2.5 rounded-full border-2 border-gold-deep",
+              item.current ? "bg-gold-deep" : "bg-stone",
+            ]}
+            aria-hidden="true"
+          />
+          <h3 class="text-[1.35rem]">{item.title}</h3>
+          {item.school && <p class="m-0 mt-1 text-muted">{item.school}</p>}
+          {item.detail && <p class="m-0 mt-1 text-muted">{item.detail}</p>}
+          {item.current && (
+            <p class="mt-2 inline-block rounded-full bg-maroon/10 px-2.5 py-1 text-xs font-semibold tracking-wider text-maroon uppercase">
+              In progress
+            </p>
+          )}
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>

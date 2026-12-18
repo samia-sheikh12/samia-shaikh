@@ -1,0 +1,47 @@
+---
+import Mark from "./Mark.astro";
+import { nav, sectionHref, site } from "../config";
+
+interface Props {
+  overlay?: boolean;
+}
+
+const { overlay = false } = Astro.props;
+const home = sectionHref("#top", Astro.url.pathname);
+const link =
+  "relative py-2 text-[0.95rem] text-inherit no-underline after:absolute after:bottom-1 after:left-0 after:h-px after:w-full after:origin-left after:scale-x-0 after:bg-current after:transition-transform after:duration-300 hover:after:scale-x-100 motion-reduce:after:transition-none lg:py-1";
+---
+
+<header
+  class:list={["site-header sticky top-0 z-40", { "home-header": overlay }]}
+  id="top"
+>
+  <div class="relative mx-auto flex h-header w-[min(1120px,calc(100%-2.5rem))] items-center justify-between gap-4">
+    <a
+      class="relative z-50 flex items-center gap-2.5 font-serif text-lg font-[560] tracking-tight text-inherit no-underline"
+      href={home}
+    >
+      <Mark />
+      <span>{site.name}</span>
+    </a>
+    <input id="nav-toggle" class="peer sr-only" type="checkbox" />
+    <label
+      for="nav-toggle"
+      class="relative z-50 cursor-pointer rounded-full border border-current/30 px-3 py-1.5 text-sm lg:hidden"
+    >
+      <span class="menu-closed">Menu</span>
+      <span class="menu-open">Close</span>
+    </label>
+    <nav
+      id="site-nav"
+      class="absolute inset-x-0 top-full hidden flex-col gap-1 bg-paper px-6 py-4 text-ink shadow-lg peer-checked:flex lg:static lg:flex lg:flex-row lg:items-center lg:gap-5 lg:bg-transparent lg:p-0 lg:text-inherit lg:shadow-none"
+      aria-label="Primary"
+    >
+      {nav.map((item) => (
+        <a class={link} href={sectionHref(item.href, Astro.url.pathname)}>
+          {item.label}
+        </a>
+      ))}
+    </nav>
+  </div>
+</header>

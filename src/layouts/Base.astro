@@ -1,0 +1,211 @@
+---
+import { ClientRouter } from "astro:transitions";
+import { getImage } from "astro:assets";
+import portrait from "../assets/portrait.jpg";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import { book, hero, isProfileUrl, sectionHref, site } from "../config";
+import frauncesLatin from "@fontsource-variable/fraunces/files/fraunces-latin-opsz-normal.woff2?url";
+import frauncesItalic from "@fontsource-variable/fraunces/files/fraunces-latin-opsz-italic.woff2?url";
+import outfitLatin from "@fontsource-variable/outfit/files/outfit-latin-wght-normal.woff2?url";
+import "../styles/global.css";
+
+interface Props {
+  title?: string;
+  description?: string;
+  robots?: string;
+  share?: boolean;
+  home?: boolean;
+}
+
+const {
+  title = site.title,
+  description = site.description,
+  robots = "index, follow",
+  share = false,
+  home = false,
+} = Astro.props;
+
+const canonical = `${site.url}/`;
+const image = new URL(site.ogImage, site.url).href;
+const schemaPortrait = await getImage({
+  src: portrait,
+  width: 1200,
+  format: "webp",
+  quality: 70,
+});
+const profiles = site.social
+  .map((item) => item.href)
+  .filter((href) => isProfileUrl(href));
+
+const person: Record<string, unknown> = {
+  "@type": "Person",
+  "@id": `${site.url}/#samia`,
+  name: site.name,
+  url: canonical,
+  email: `mailto:${site.email}`,
+  image: new URL(schemaPortrait.src, site.url).href,
+  jobTitle: [
+    "Educator",
+    "PhD Scholar in Education",
+    "Research Mentor",
+    "Program Manager",
+  ],
+  award:
+    "Sitara-e-Pakistan Awards 2026, Honors of the State (Investiture Ceremony)",
+  description: site.description,
+  homeLocation: {
+    "@type": "Place",
+    name: site.location,
+    address: {
+      "@type": "PostalAddress",
+      addressLocality: "Karachi",
+      addressCountry: "PK",
+    },
+  },
+  knowsLanguage: ["English", "Urdu"],
+  worksFor: {
+    "@type": "EducationalOrganization",
+    name: "Denning Institute (DITE), Karachi",
+    address: {
+      "@type": "PostalAddress",
+      addressLocality: "Karachi",
+      addressCountry: "PK",
+    },
+  },
+  alumniOf: [
+    { "@type": "CollegeOrUniversity", name: "Greenwich University, Karachi" },
+    { "@type": "CollegeOrUniversity", name: "University of Karachi" },
+    { "@type": "CollegeOrUniversity", name: "University of Sindh" },
+  ],
+  memberOf: {
+    "@type": "Organization",
+    name: "Rotary Club of Climate Avenue",
+    parentOrganization: {
+      "@type": "Organization",
+      name: "Rotary International",
+    },
+  },
+};
+
+if (profiles.length > 0) person.sameAs = profiles;
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": `${site.url}/#website`,
+      url: canonical,
+      name: site.name,
+      description: site.description,
+      inLanguage: "en",
+    },
+    person,
+    {
+      "@type": "Book",
+      name: book.title,
+      author: { "@id": `${site.url}/#samia` },
+      description: book.summary,
+      url: `${canonical}#book`,
+    },
+  ],
+};
+
+const json = JSON.stringify(jsonLd).replaceAll("<", "\\u003c");
+---
+
+<!doctype html>
+<html lang={site.locale}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link
+      rel="preload"
+      href={frauncesLatin}
+      as="font"
+      type="font/woff2"
+      crossorigin="anonymous"
+    />
+    <link
+      rel="preload"
+      href={frauncesItalic}
+      as="font"
+      type="font/woff2"
+      crossorigin="anonymous"
+    />
+    <link
+      rel="preload"
+      href={outfitLatin}
+      as="font"
+      type="font/woff2"
+      crossorigin="anonymous"
+    />
+    <ClientRouter />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="author" content={site.name} />
+    <meta name="robots" content={robots} />
+    <meta name="theme-color" content="#6b1e2e" />
+    <meta name="color-scheme" content="light" />
+    <meta name="format-detection" content="telephone=no" />
+    {share && <link rel="canonical" href={canonical} />}
+    {share && (
+      <>
+        <meta property="og:type" content="profile" />
+        <meta property="og:site_name" content={site.name} />
+        <meta property="og:title" content={title} />
+        <meta property="og:description" content={description} />
+        <meta property="og:url" content={canonical} />
+        <meta property="og:image" content={image} />
+        <meta
+          property="og:image:alt"
+          content="Samia Shaikh, educator and PhD scholar in education"
+        />
+        <meta property="og:image:width" content="1200" />
+        <meta property="og:image:height" content="630" />
+        <meta property="og:locale" content="en_GB" />
+        <meta property="profile:first_name" content="Samia" />
+        <meta property="profile:last_name" content="Shaikh" />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content={title} />
+        <meta name="twitter:description" content={description} />
+        <meta name="twitter:image" content={image} />
+        <meta
+          name="twitter:image:alt"
+          content="Samia Shaikh, educator and PhD scholar in education"
+        />
+        <script type="application/ld+json" set:html={json} />
+      </>
+    )}
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
+  </head>
+  <body>
+    <a
+      class="sr-only focus:not-sr-only focus:absolute focus:top-3 focus:left-3 focus:z-50 focus:rounded-full focus:bg-paper focus:px-4 focus:py-2 focus:text-ink"
+      href="#main"
+    >
+      Skip to content
+    </a>
+    {home && (
+      <p class="bg-maroon px-4 py-2 text-center text-sm text-cream">
+        {hero.banner}{" "}
+        <a
+          class="font-semibold text-gold underline decoration-gold underline-offset-2"
+          href={sectionHref("#research-desk", Astro.url.pathname)}
+        >
+          {hero.bannerLink}
+        </a>
+      </p>
+    )}
+    <Header overlay={home} />
+    <main id="main">
+      <slot />
+    </main>
+    <Footer />
+  </body>
+</html>
