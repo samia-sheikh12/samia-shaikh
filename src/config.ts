@@ -284,6 +284,15 @@ export const recognition = {
       ],
     },
     {
+      when: "Greenwich University",
+      title: "Educationist Workshop — Greenwich University",
+      text: "Led an educational workshop as an educationist for students at Greenwich University.",
+      image: {
+        src: "/photos/greenwich-educationist-workshop.jpg",
+        alt: "Samia Shaikh with students at an educationist workshop at Greenwich University",
+      },
+    },
+    {
       when: "November 2026",
       title: "Shield from ISPR Sindh",
       text: "Honoured with a shield by Brigadier Muhammad Yaqoob Awan, Sector Commander, ISPR Sindh, following a discussion on the education system and human rights.",
