@@ -219,13 +219,12 @@ export const book = {
   title: "Silence Has Memory",
   subtitle: "Notes on What Stays Unsaid",
   author: "PhD Scholar Samia Shaikh",
-  urduTitle: "خاموشی یاد رکھتی ہے",
   lead: "Some loves are never spoken. They live in glances, missed calls, and messages typed but never sent.",
   summary:
-    "Silence Has Memory is a 10-chapter collection of short, reflective literary prose about secret admiration and unspoken love—written for everyone who loved quietly from afar, hid their ache behind a calm smile, and wondered if a love never spoken aloud still counted. Available in English and Urdu.",
+    "Silence Has Memory is a 10-chapter collection of short, reflective literary prose about secret admiration and unspoken love—written for everyone who loved quietly from afar, hid their ache behind a calm smile, and wondered if a love never spoken aloud still counted.",
   buyNote: "You can buy this book",
   buyDetail:
-    "Available in English and Urdu. Order a printed copy, or request the digital edition, through the contact form.",
+    "Order a printed copy, or request the digital edition, through the contact form.",
   cta: "Buy this book",
   orderHref: "/?topic=book#contact",
 } as const;
