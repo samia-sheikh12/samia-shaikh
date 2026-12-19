@@ -141,12 +141,18 @@ const rest = recognition.items.filter(
         >
           {"image" in item && (
             <button
-              id="ispr-open"
+              id={
+                item.image.src.includes("rotary") ? "rotary-open" : "ispr-open"
+              }
               class="group relative block w-full cursor-zoom-in border-0 bg-maroon-deep p-0 text-left"
               type="button"
               data-lightbox-open
               aria-haspopup="dialog"
-              aria-controls="ispr-dialog"
+              aria-controls={
+                item.image.src.includes("rotary")
+                  ? "rotary-dialog"
+                  : "ispr-dialog"
+              }
             >
               <img
                 src={item.image.src}
@@ -263,9 +269,15 @@ const rest = recognition.items.filter(
     (item) =>
       "image" in item && (
         <dialog
-          id="ispr-dialog"
+          id={
+            item.image.src.includes("rotary") ? "rotary-dialog" : "ispr-dialog"
+          }
           class="m-auto"
-          aria-labelledby="ispr-dialog-title"
+          aria-labelledby={
+            item.image.src.includes("rotary")
+              ? "rotary-dialog-title"
+              : "ispr-dialog-title"
+          }
         >
           <div class="relative">
             <form method="dialog" class="absolute top-3 right-3 z-10">
@@ -285,7 +297,14 @@ const rest = recognition.items.filter(
               decoding="async"
               class="h-auto w-full rounded-lg object-cover object-top"
             />
-            <p id="ispr-dialog-title" class="sr-only">
+            <p
+              id={
+                item.image.src.includes("rotary")
+                  ? "rotary-dialog-title"
+                  : "ispr-dialog-title"
+              }
+              class="sr-only"
+            >
               {item.image.alt}
             </p>
           </div>

@@ -265,6 +265,10 @@ export const recognition = {
       when: "Since October 2026",
       title: "Rotary Club of Climate Avenue",
       text: "Member of the Rotary Club of Climate Avenue, Rotary International.",
+      image: {
+        src: "/photos/rotary-climate-avenue.jpg",
+        alt: "Samia Shaikh with members of the Rotary Club of Climate Avenue at a welcome gathering",
+      },
     },
   ],
 } as const;
