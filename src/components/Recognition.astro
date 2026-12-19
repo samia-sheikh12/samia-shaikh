@@ -91,24 +91,24 @@ const rest = recognition.items.filter(
         </div>
       </article>
     )}
-    {seminars.map((item) => (
+    {seminars.map((item, itemIndex) => (
       <article class="reveal mb-4 overflow-hidden rounded-2xl border border-maroon/15 bg-paper shadow-[0_18px_40px_rgba(74,20,32,0.08)]">
         <div class="grid gap-px bg-maroon/10 md:grid-cols-2">
           {item.gallery.map((photo, photoIndex) => (
             <figure class="m-0 bg-maroon-deep">
               <button
-                id={`guja-open-${photoIndex}`}
+                id={`gallery-open-${itemIndex}-${photoIndex}`}
                 class="group relative block w-full cursor-zoom-in border-0 bg-maroon-deep p-0 text-left"
                 type="button"
                 data-lightbox-open
                 aria-haspopup="dialog"
-                aria-controls={`guja-dialog-${photoIndex}`}
+                aria-controls={`gallery-dialog-${itemIndex}-${photoIndex}`}
               >
                 <img
                   src={photo.src}
                   alt={photo.alt}
-                  width="1080"
-                  height="744"
+                  width={"width" in photo ? photo.width : 1080}
+                  height={"height" in photo ? photo.height : 744}
                   loading="lazy"
                   decoding="async"
                   class="h-auto w-full object-contain transition-transform duration-300 group-hover:scale-[1.02] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
@@ -233,12 +233,12 @@ const rest = recognition.items.filter(
       </div>
     </dialog>
   )}
-  {seminars.map((item) =>
+  {seminars.map((item, itemIndex) =>
     item.gallery.map((photo, photoIndex) => (
       <dialog
-        id={`guja-dialog-${photoIndex}`}
+        id={`gallery-dialog-${itemIndex}-${photoIndex}`}
         class="photo-dialog m-auto"
-        aria-labelledby={`guja-dialog-title-${photoIndex}`}
+        aria-labelledby={`gallery-dialog-title-${itemIndex}-${photoIndex}`}
       >
         <div class="relative">
           <form method="dialog" class="absolute top-3 right-3 z-10">
@@ -252,13 +252,16 @@ const rest = recognition.items.filter(
           <img
             src={photo.src}
             alt={photo.alt}
-            width="1080"
-            height="744"
+            width={"width" in photo ? photo.width : 1080}
+            height={"height" in photo ? photo.height : 744}
             loading="lazy"
             decoding="async"
             class="h-auto w-full rounded-lg object-contain"
           />
-          <p id={`guja-dialog-title-${photoIndex}`} class="sr-only">
+          <p
+            id={`gallery-dialog-title-${itemIndex}-${photoIndex}`}
+            class="sr-only"
+          >
             {photo.alt}
           </p>
         </div>

@@ -263,6 +263,27 @@ export const recognition = {
       ],
     },
     {
+      when: "Greenwich University",
+      title: "Capstone Evaluator for Business Students",
+      text: "Invited by Umer Naeem, PhD scholar and CEO of Hamari Mitti Pakistan, to serve as an evaluator on the panel assessing business students' capstone presentations at Greenwich University. Umer Naeem presented her with a token of appreciation.",
+      gallery: [
+        {
+          src: "/photos/capstone-evaluator-panel.jpg",
+          alt: "Samia Shaikh and Umer Naeem seated as evaluators for business students' capstone presentations at Greenwich University",
+          label: "Evaluation panel",
+          width: 2048,
+          height: 1366,
+        },
+        {
+          src: "/photos/capstone-evaluator-shield.jpg",
+          alt: "Samia Shaikh receiving a token of appreciation from Umer Naeem",
+          label: "Token of appreciation",
+          width: 2048,
+          height: 920,
+        },
+      ],
+    },
+    {
       when: "November 2026",
       title: "Shield from ISPR Sindh",
       text: "Honoured with a shield by Brigadier Muhammad Yaqoob Awan, Sector Commander, ISPR Sindh, following a discussion on the education system and human rights.",
