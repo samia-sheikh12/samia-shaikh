@@ -20,7 +20,10 @@ export const site = {
   ogImage: "/og.png",
   /** Replace each href with Samia's own profile URL. */
   social: [
-    { name: "Facebook", href: "https://www.facebook.com/" },
+    {
+      name: "Facebook",
+      href: "https://www.facebook.com/share/1KrsGPTTAd/?mibextid=wwXIfr",
+    },
     { name: "LinkedIn", href: "https://www.linkedin.com/" },
     { name: "YouTube", href: "https://www.youtube.com/" },
   ],
