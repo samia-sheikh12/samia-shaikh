@@ -124,7 +124,8 @@ export const education = {
 export const research = {
   heading: "Research",
   intro:
-    "Samia's doctoral work listens to students whose earlier schooling still shapes how they learn.",
+    "Samia's research includes her current doctoral study and a completed M.Phil. dissertation.",
+  doctoralLabel: "PhD research · In progress",
   question:
     "How do Master's students from a Matric background, who faced learning difficulties during their bachelor's studies, experience social-emotional learning?",
   body: [
@@ -143,6 +144,16 @@ export const research = {
     /** Paste the interview URL here. Leave empty until the link is ready. */
     url: "",
     linkLabel: "Watch the interview",
+  },
+  dissertation: {
+    label: "M.Phil. Dissertation · Completed, 2024",
+    title:
+      "The Influence of Social Media Use on Adolescent Self-Esteem and Academic Performance",
+    degree: "M.Phil. in Education, Greenwich University, 2024",
+    method:
+      "A quantitative cross-sectional survey of 150 adolescents aged 13 to 17, analyzed in SPSS with correlation and regression models, including the Rosenberg Self-Esteem Scale.",
+    findings:
+      "The study examined how structured, educational social media engagement and unstructured use shape adolescent self-esteem and academic performance. Organized engagement was strongly and positively associated with both self-esteem and academic outcomes. Excessive unstructured use carried risks of dependency, distraction, and negative social comparison, and the results showed notable gender differences. The findings point to the need for digital literacy programs and gender-sensitive guidance for educators, parents, and policymakers.",
   },
 } as const;
 

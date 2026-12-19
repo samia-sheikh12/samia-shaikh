@@ -15,6 +15,9 @@ import { research } from "../config";
       </h2>
       <p class="mt-3 max-w-2xl text-foam">{research.intro}</p>
     </header>
+    <p class="reveal m-0 mb-5 text-xs font-semibold tracking-[0.14em] text-gold uppercase">
+      {research.doctoralLabel}
+    </p>
     <div class="grid gap-8 lg:grid-cols-2">
       <figure class="reveal m-0">
         <blockquote class="m-0">
@@ -59,5 +62,18 @@ import { research } from "../config";
         </aside>
       </div>
     </div>
+    <article class="reveal mt-12 border-t border-cream/20 pt-10">
+      <p class="m-0 text-xs font-semibold tracking-[0.14em] text-gold uppercase">
+        {research.dissertation.label}
+      </p>
+      <h3 class="mt-3 max-w-3xl text-[clamp(1.55rem,2.6vw,2.15rem)] text-cream">
+        {research.dissertation.title}
+      </h3>
+      <p class="m-0 mt-2 text-foam">{research.dissertation.degree}</p>
+      <p class="m-0 mt-4 max-w-3xl text-foam">{research.dissertation.method}</p>
+      <p class="m-0 mt-3 max-w-3xl text-foam">
+        {research.dissertation.findings}
+      </p>
+    </article>
   </div>
 </section>
