@@ -218,15 +218,21 @@ export const book = {
   heading: "Book",
   title: "Silence Has Memory",
   subtitle: "Notes on What Stays Unsaid",
+  fullTitle: "Silence Has Memory: Notes on What Stays Unsaid",
   author: "PhD Scholar Samia Shaikh",
   lead: "Some loves are never spoken. They live in glances, missed calls, and messages typed but never sent.",
   summary:
     "Silence Has Memory is a 10-chapter collection of short, reflective literary prose about secret admiration and unspoken love—written for everyone who loved quietly from afar, hid their ache behind a calm smile, and wondered if a love never spoken aloud still counted.",
-  buyNote: "You can buy this book",
+  buyNote: "Available on Amazon Kindle",
   buyDetail:
-    "Order a printed copy, or request the digital edition, through the contact form.",
-  cta: "Buy this book",
-  orderHref: "/?topic=book#contact",
+    "Silence Has Memory: Notes on What Stays Unsaid is available on Amazon Kindle for $6.99 USD.",
+  cta: "Buy on Amazon",
+  amazonHref: "https://www.amazon.com/dp/B0HX18LRY3",
+  price: "6.99",
+  priceCurrency: "USD",
+  printNote: "Prefer a printed copy?",
+  printCta: "Request one through the contact form",
+  printHref: "/?topic=book#contact",
 } as const;
 
 export const recognition = {
@@ -316,12 +322,12 @@ export const recognition = {
 export const contact = {
   heading: "Contact",
   intro:
-    "For teaching, Research Desk, or to order Silence Has Memory, write to Samia. She works online with students, researchers, institutions, and audiences worldwide. Send a message directly here—Samia will reply to your email.",
+    "For teaching, Research Desk, or to request a printed copy of Silence Has Memory, write to Samia. She works online with students, researchers, institutions, and audiences worldwide. Send a message directly here—Samia will reply to your email.",
   topics: [
     "General message",
     "Research Desk enquiry",
     "Teaching and tutoring",
-    "Buy this book",
+    "Request a printed copy",
   ],
   submit: "Send message",
 } as const;

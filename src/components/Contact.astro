@@ -137,7 +137,7 @@ const field =
     const params = new URLSearchParams(window.location.search);
     const select = document.querySelector("#topic");
     if (params.get("topic") === "book" && select instanceof HTMLSelectElement) {
-      select.value = "Buy this book";
+      select.value = "Request a printed copy";
     }
 
     const form = document.querySelector("#contact-form");

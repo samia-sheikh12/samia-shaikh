@@ -28,10 +28,19 @@ import { book, photos } from "../config";
         <p class="m-0 mt-2 text-muted">{book.buyDetail}</p>
         <a
           class="mt-4 inline-flex items-center justify-center rounded-full bg-maroon px-5 py-2.5 text-[0.95rem] font-medium text-cream no-underline transition-transform duration-200 hover:-translate-y-0.5 motion-reduce:transition-none"
-          href={book.orderHref}
+          href={book.amazonHref}
+          target="_blank"
+          rel="noopener noreferrer"
         >
           {book.cta}
+          <span class="sr-only"> (opens in a new tab)</span>
         </a>
+        <p class="m-0 mt-3 text-sm text-muted">
+          {book.printNote}{" "}
+          <a class="text-maroon" href={book.printHref}>
+            {book.printCta}
+          </a>
+        </p>
       </aside>
     </div>
     <div class="reveal-2 flex justify-center">

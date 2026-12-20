@@ -90,10 +90,18 @@ const jsonLd = {
     person,
     {
       "@type": "Book",
-      name: book.title,
+      name: book.fullTitle,
       author: { "@id": `${site.url}/#samia` },
       description: book.summary,
-      url: `${canonical}#book`,
+      url: book.amazonHref,
+      sameAs: book.amazonHref,
+      offers: {
+        "@type": "Offer",
+        url: book.amazonHref,
+        price: book.price,
+        priceCurrency: book.priceCurrency,
+        availability: "https://schema.org/InStock",
+      },
     },
   ],
 };
