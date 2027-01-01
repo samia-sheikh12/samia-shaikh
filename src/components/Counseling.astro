@@ -1,0 +1,53 @@
+---
+import { counseling } from "../config";
+const card =
+  "rounded-xl border border-ink/10 border-t-2 border-t-gold bg-paper px-5 py-5";
+---
+
+<section
+  class="bg-stone py-16 lg:py-24"
+  id="counseling"
+  aria-labelledby="counseling-title"
+>
+  <div class="mx-auto w-[min(1120px,calc(100%-2.5rem))]">
+    <header class="reveal mb-8">
+      <p class="font-serif text-xl font-medium text-maroon italic">02</p>
+      <h2 id="counseling-title" class="mt-2 text-[clamp(2.05rem,4vw,3.15rem)]">
+        {counseling.heading}
+      </h2>
+      <p class="mt-3 max-w-2xl text-muted">{counseling.intro}</p>
+    </header>
+    <h3 class="reveal m-0 text-[1.35rem]">{counseling.offerHeading}</h3>
+    <div class="mt-5 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+      {counseling.cards.map((item, index) => (
+        <article
+          class:list={[
+            index % 3 === 0
+              ? "reveal"
+              : index % 3 === 1
+                ? "reveal-2"
+                : "reveal-3",
+            card,
+          ]}
+        >
+          <h4 class="m-0 text-[1.2rem]">{item.title}</h4>
+          <p class="m-0 mt-2 text-muted">{item.text}</p>
+        </article>
+      ))}
+    </div>
+    <p class="reveal mt-6 font-serif text-xl font-[560] text-ink not-italic">
+      {counseling.sessions}
+    </p>
+    <p class="reveal mt-3 max-w-2xl text-sm text-muted">
+      {counseling.disclaimer}
+    </p>
+    <p class="reveal mt-6">
+      <a
+        class="inline-flex items-center justify-center rounded-full bg-maroon px-5 py-2.5 text-[0.95rem] font-medium text-cream no-underline transition-transform duration-200 hover:-translate-y-0.5 motion-reduce:transition-none"
+        href={counseling.href}
+      >
+        {counseling.cta}
+      </a>
+    </p>
+  </div>
+</section>

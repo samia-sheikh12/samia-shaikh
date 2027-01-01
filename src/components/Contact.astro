@@ -9,7 +9,7 @@ const field =
   <div class="mx-auto w-[min(640px,calc(100%-2.5rem))]">
     <div class="reveal">
       <header class="mb-4 flex items-baseline gap-4">
-        <p class="font-serif text-xl font-medium text-maroon italic">08</p>
+        <p class="font-serif text-xl font-medium text-maroon italic">09</p>
         <h2 id="contact-title" class="text-[clamp(2.05rem,4vw,3.15rem)]">
           {contact.heading}
         </h2>
@@ -136,8 +136,11 @@ const field =
   document.addEventListener("astro:page-load", () => {
     const params = new URLSearchParams(window.location.search);
     const select = document.querySelector("#topic");
-    if (params.get("topic") === "book" && select instanceof HTMLSelectElement) {
-      select.value = "Request a printed copy";
+    if (select instanceof HTMLSelectElement) {
+      if (params.get("topic") === "book")
+        select.value = "Request a printed copy";
+      if (params.get("topic") === "counseling")
+        select.value = "Counseling session";
     }
 
     const form = document.querySelector("#contact-form");

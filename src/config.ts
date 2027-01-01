@@ -31,6 +31,7 @@ export const site = {
 
 export const nav = [
   { href: "#about", label: "About" },
+  { href: "#counseling", label: "Counseling" },
   { href: "#education", label: "Education" },
   { href: "#research", label: "Research" },
   { href: "#research-desk", label: "Research Desk" },
@@ -59,6 +60,7 @@ export const about = {
     "Samia Shaikh is an educator working worldwide. Since 2016 she has taught from primary to university level, online with students, researchers, institutions, and audiences around the world. She speaks English and Urdu.",
     "She is a Program Manager in the Computer Science Department at Denning Institute (DITE). She is also a PhD scholar in Education, a research mentor, and the author of Silence Has Memory.",
   ],
+  specialty: "Educational Counselor · Specialist in Educational Psychology",
   role: {
     label: "Currently",
     text: "A Program Manager in the Computer Science Department at Denning Institute (DITE).",
@@ -69,6 +71,44 @@ export const about = {
     { label: "Online with", value: "Students worldwide" },
     { label: "Languages", value: "English and Urdu" },
   ],
+} as const;
+
+export const counseling = {
+  heading: "Educational Psychology & Counseling",
+  intro:
+    "Educational psychology is Samia Shaikh's academic home. It was her major in both her M.Phil. in Education and her PhD in Education, and it shapes how she understands learners, emotions, and motivation.",
+  offerHeading: "Educational counseling for students and parents",
+  cards: [
+    {
+      title: "Study stress and exam anxiety",
+      text: "Support for students facing study stress and exam anxiety.",
+    },
+    {
+      title: "Motivation and study habits",
+      text: "Help building motivation and steady study habits.",
+    },
+    {
+      title: "Social-emotional well-being at school (SEL)",
+      text: "Support for social-emotional well-being at school.",
+    },
+    {
+      title: "Learning challenges and support strategies",
+      text: "Strategies for learning challenges and the support around them.",
+    },
+    {
+      title: "Academic and career guidance",
+      text: "Guidance on academic choices and career direction.",
+    },
+    {
+      title: "Guidance for parents",
+      text: "Conversations that help parents support learning at school.",
+    },
+  ],
+  sessions: "Sessions are online, one-to-one.",
+  disclaimer:
+    "Educational counseling focuses on learning and well-being at school; it is not a substitute for clinical or medical care.",
+  cta: "Book a counseling session",
+  href: "/?topic=counseling#contact",
 } as const;
 
 export const education = {
@@ -329,11 +369,12 @@ export const recognition = {
 export const contact = {
   heading: "Contact",
   intro:
-    "For teaching, Research Desk, or to request a printed copy of Silence Has Memory, write to Samia. She works online with students, researchers, institutions, and audiences worldwide. Send a message directly here—Samia will reply to your email.",
+    "For teaching, Research Desk, educational counseling, or to request a printed copy of Silence Has Memory, write to Samia. She works online with students, researchers, institutions, and audiences worldwide. Send a message directly here—Samia will reply to your email.",
   topics: [
     "General message",
     "Research Desk enquiry",
     "Teaching and tutoring",
+    "Counseling session",
     "Request a printed copy",
   ],
   submit: "Send message",
