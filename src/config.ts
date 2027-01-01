@@ -24,9 +24,19 @@ export const site = {
       name: "Facebook",
       href: "https://www.facebook.com/share/1KrsGPTTAd/?mibextid=wwXIfr",
     },
-    { name: "LinkedIn", href: "https://www.linkedin.com/" },
-    { name: "YouTube", href: "https://www.youtube.com/" },
+    {
+      name: "LinkedIn",
+      href: "https://www.linkedin.com/in/samia-shaikh-4189b0420/",
+    },
+    {
+      name: "YouTube",
+      href: "https://www.youtube.com/@ResearchDeskBySamiaShaikh",
+    },
   ],
+  researchDeskFacebook: {
+    name: "The Research Desk by Samia Shaikh on Facebook",
+    href: "https://www.facebook.com/share/1A5AUddDtr/?mibextid=wwXIfr",
+  },
 } as const;
 
 export const nav = [

@@ -1,5 +1,7 @@
 ---
-import { researchDesk, sectionHref } from "../config";
+import { researchDesk, sectionHref, site } from "../config";
+
+const youtube = site.social.find((item) => item.name === "YouTube");
 
 const href = sectionHref("#contact", Astro.url.pathname);
 const card =
@@ -44,6 +46,29 @@ const card =
         href={href}
       >
         {researchDesk.cta}
+      </a>
+    </p>
+    <p class="reveal mt-4 flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-muted">
+      {youtube && (
+        <a
+          class="text-maroon no-underline"
+          href={youtube.href}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          YouTube
+          <span class="sr-only"> (opens in a new tab)</span>
+        </a>
+      )}
+      <span aria-hidden="true">·</span>
+      <a
+        class="text-maroon no-underline"
+        href={site.researchDeskFacebook.href}
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        {site.researchDeskFacebook.name}
+        <span class="sr-only"> (opens in a new tab)</span>
       </a>
     </p>
   </div>
