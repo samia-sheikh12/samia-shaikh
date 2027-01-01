@@ -11,7 +11,7 @@ All public copy, the contact address, and social links live in [`src/config.ts`]
 - Email: `site.email`
 - Social profiles: `site.social` (replace the placeholder URLs)
 - Portrait: `src/assets/portrait.jpg`
-- Vish News TV interview: set `research.interview.url` when the link is ready
+- Vish News TV interview: `research.interview` holds the clip, poster, and full-interview link
 
 ## Set up on Windows
 

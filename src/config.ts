@@ -138,12 +138,19 @@ export const research = {
     "Matric background",
   ],
   interview: {
+    kicker: "In the News",
+    heading: "Vish News Interview",
     outlet: "Vish News TV",
     when: "October 2026",
-    text: "Samia discussed this doctoral research in a television interview.",
-    /** Paste the interview URL here. Leave empty until the link is ready. */
-    url: "",
-    linkLabel: "Watch the interview",
+    text: "Samia Shaikh, PhD scholar, on Vish News TV, discussing why Social Emotional Learning (SEL) matters for students' well-being and learning (October 2026).",
+    url: "https://www.facebook.com/reel/1772421174039359/",
+    linkLabel: "Watch the full interview",
+    clip: "/media/vish-news-clip.mp4",
+    poster: "/media/vish-news-clip-poster.jpg",
+    posterAlt:
+      "Samia Shaikh on Vish News TV discussing social emotional learning",
+    width: 1080,
+    height: 992,
   },
   dissertation: {
     label: "M.Phil. Dissertation · Completed, 2024",
